@@ -1,0 +1,1 @@
+import{j as e}from"./index-DKAfrUtG.js";import{u as o,n as t,a as r}from"./usePrerenderRelease-Dh83ob6P.js";import{N as a}from"./NotFoundContent-ByXXmI6L.js";import"./react-vendor-BGASW16r.js";function d(){return o(t()),r(!0),e.jsx(a,{})}export{d as default};
