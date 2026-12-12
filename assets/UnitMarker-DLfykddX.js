@@ -1,0 +1,1 @@
+import{j as n}from"./index-CAtI-f10.js";import{u as i}from"./eligibility-DFknMxyJ.js";function o({film:e,className:t=""}){const r=i(e);return r===null?null:n.jsx("span",{"data-unit":e.unit??"derived",className:`inline-flex items-center whitespace-nowrap rounded border border-steel-mid px-1.5 py-0.5 text-xs text-steel-light ${t}`,children:r})}export{o as U};

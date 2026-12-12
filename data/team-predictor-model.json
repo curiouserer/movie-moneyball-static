@@ -1,0 +1,3697 @@
+{
+  "$schema": "https://moviemoneyball.com/schemas/team-predictor-model-1.json",
+  "generatedAt": "2026-12-11T08:15:56.908Z",
+  "generatedBy": "npm run backtest:team",
+  "methodology": "docs/analytics/team-predictor-methodology.md",
+  "uiCopy": "docs/analytics/team-predictor-ui-copy.md",
+  "hitThreshold": 8,
+  "thinRecordFilms": 8,
+  "castDepth": 3,
+  "rolesInDataset": [
+    "actor",
+    "director",
+    "writer",
+    "producer",
+    "editor",
+    "cinematographer",
+    "composer",
+    "production_designer",
+    "costume_designer",
+    "casting_director"
+  ],
+  "rolesAwaitingData": [],
+  "roleEffects": {
+    "director": {
+      "measured": true,
+      "sampleFilms": 5961,
+      "soloAuc": 0.7619567042542086,
+      "marginalAuc": 0.08288436982184211,
+      "awaitingData": false,
+      "ratingMeasured": true,
+      "ratingDevWeight": 2.1282309255389684
+    },
+    "actor": {
+      "measured": true,
+      "sampleFilms": 7599,
+      "soloAuc": 0.7106336340597018,
+      "marginalAuc": 0.03156129962733534,
+      "awaitingData": false,
+      "ratingMeasured": true,
+      "ratingDevWeight": 1.9408736706727256
+    },
+    "writer": {
+      "measured": true,
+      "sampleFilms": 5315,
+      "soloAuc": 0.6994641074336382,
+      "marginalAuc": 0.020391773001271707,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    },
+    "cinematographer": {
+      "measured": true,
+      "sampleFilms": 5164,
+      "soloAuc": 0.7206908939916772,
+      "marginalAuc": 0.04161855955931071,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    },
+    "editor": {
+      "measured": true,
+      "sampleFilms": 5231,
+      "soloAuc": 0.7297995707132174,
+      "marginalAuc": 0.05072723628085096,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    },
+    "composer": {
+      "measured": true,
+      "sampleFilms": 4741,
+      "soloAuc": 0.7102978063159046,
+      "marginalAuc": 0.03122547188353808,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    },
+    "producer": {
+      "measured": true,
+      "sampleFilms": 5158,
+      "soloAuc": 0.715997440940526,
+      "marginalAuc": 0.0369251065081595,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    },
+    "production_designer": {
+      "measured": true,
+      "sampleFilms": 4050,
+      "soloAuc": 0.7040348792256698,
+      "marginalAuc": 0.024962544793303287,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    },
+    "costume_designer": {
+      "measured": false,
+      "sampleFilms": 3803,
+      "soloAuc": 0.6901224339441147,
+      "marginalAuc": 0.01105009951174818,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    },
+    "casting_director": {
+      "measured": true,
+      "sampleFilms": 3059,
+      "soloAuc": 0.6921904429672073,
+      "marginalAuc": 0.013118108534840855,
+      "awaitingData": false,
+      "ratingMeasured": false,
+      "ratingDevWeight": 0
+    }
+  },
+  "model": {
+    "version": 2,
+    "shrinkage": {
+      "director": 5,
+      "actor": 8,
+      "writer": 5,
+      "cinematographer": 12,
+      "editor": 8,
+      "composer": 8,
+      "producer": 8,
+      "production_designer": 12,
+      "costume_designer": 5,
+      "casting_director": 18
+    },
+    "ratingShrinkage": 6,
+    "roleWeights": {
+      "director": 1,
+      "actor": 1,
+      "writer": 1,
+      "cinematographer": 1,
+      "editor": 1,
+      "composer": 1,
+      "producer": 1,
+      "production_designer": 1,
+      "costume_designer": 1,
+      "casting_director": 1
+    },
+    "collinearityExponent": 1,
+    "calibration": {
+      "intercept": -1.5548901009808387,
+      "slope": 0.35013070974013194
+    },
+    "ratingCalibration": {
+      "intercept": 0.038699618646520856,
+      "slope": 0.5333276631458832
+    },
+    "meanEffectCorrelation": 0.2732162049614333,
+    "driftSd": 0.2569407795731555,
+    "ratingResidualSd": 1.0437035324446697,
+    "confidenceBands": {
+      "highMaxLogOddsSd": 0.871,
+      "moderateMaxLogOddsSd": 1.28,
+      "highMaxWidth": 16.3,
+      "moderateMaxWidth": 26.5
+    },
+    "roleDiagnostics": {
+      "actor": {
+        "soloAuc": 0.7106336340597018,
+        "marginalAuc": 0.03156129962733534,
+        "significant": true,
+        "coverage": 7599,
+        "awaitingData": false,
+        "ratingDevWeight": 1.9408736706727256
+      },
+      "director": {
+        "soloAuc": 0.7619567042542086,
+        "marginalAuc": 0.08288436982184211,
+        "significant": true,
+        "coverage": 5961,
+        "awaitingData": false,
+        "ratingDevWeight": 2.1282309255389684
+      },
+      "writer": {
+        "soloAuc": 0.6994641074336382,
+        "marginalAuc": 0.020391773001271707,
+        "significant": true,
+        "coverage": 5315,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      },
+      "producer": {
+        "soloAuc": 0.715997440940526,
+        "marginalAuc": 0.0369251065081595,
+        "significant": true,
+        "coverage": 5158,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      },
+      "editor": {
+        "soloAuc": 0.7297995707132174,
+        "marginalAuc": 0.05072723628085096,
+        "significant": true,
+        "coverage": 5231,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      },
+      "cinematographer": {
+        "soloAuc": 0.7206908939916772,
+        "marginalAuc": 0.04161855955931071,
+        "significant": true,
+        "coverage": 5164,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      },
+      "composer": {
+        "soloAuc": 0.7102978063159046,
+        "marginalAuc": 0.03122547188353808,
+        "significant": true,
+        "coverage": 4741,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      },
+      "production_designer": {
+        "soloAuc": 0.7040348792256698,
+        "marginalAuc": 0.024962544793303287,
+        "significant": true,
+        "coverage": 4050,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      },
+      "costume_designer": {
+        "soloAuc": 0.6901224339441147,
+        "marginalAuc": 0.01105009951174818,
+        "significant": false,
+        "coverage": 3803,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      },
+      "casting_director": {
+        "soloAuc": 0.6921904429672073,
+        "marginalAuc": 0.013118108534840855,
+        "significant": true,
+        "coverage": 3059,
+        "awaitingData": false,
+        "ratingDevWeight": 0
+      }
+    },
+    "eraTable": {
+      "1913": {
+        "hitRate": 0.15,
+        "meanRating": 6.6
+      },
+      "1914": {
+        "hitRate": 0.14423076923076922,
+        "meanRating": 6.611538461538462
+      },
+      "1915": {
+        "hitRate": 0.14423076923076922,
+        "meanRating": 6.611538461538462
+      },
+      "1916": {
+        "hitRate": 0.13392857142857142,
+        "meanRating": 6.682142857142857
+      },
+      "1917": {
+        "hitRate": 0.16379310344827586,
+        "meanRating": 6.741379310344827
+      },
+      "1918": {
+        "hitRate": 0.15833333333333333,
+        "meanRating": 6.756666666666666
+      },
+      "1919": {
+        "hitRate": 0.1796875,
+        "meanRating": 6.800000000000001
+      },
+      "1920": {
+        "hitRate": 0.18243243243243243,
+        "meanRating": 6.870270270270271
+      },
+      "1921": {
+        "hitRate": 0.22435897435897437,
+        "meanRating": 6.9461538461538455
+      },
+      "1922": {
+        "hitRate": 0.24431818181818182,
+        "meanRating": 7.029545454545455
+      },
+      "1923": {
+        "hitRate": 0.275,
+        "meanRating": 7.094000000000001
+      },
+      "1924": {
+        "hitRate": 0.27631578947368424,
+        "meanRating": 7.178947368421054
+      },
+      "1925": {
+        "hitRate": 0.33455882352941174,
+        "meanRating": 7.341176470588235
+      },
+      "1926": {
+        "hitRate": 0.37962962962962965,
+        "meanRating": 7.423456790123456
+      },
+      "1927": {
+        "hitRate": 0.38529411764705884,
+        "meanRating": 7.46
+      },
+      "1928": {
+        "hitRate": 0.4097938144329897,
+        "meanRating": 7.52680412371134
+      },
+      "1929": {
+        "hitRate": 0.4572072072072072,
+        "meanRating": 7.574774774774777
+      },
+      "1930": {
+        "hitRate": 0.46458333333333335,
+        "meanRating": 7.592500000000002
+      },
+      "1931": {
+        "hitRate": 0.4596153846153846,
+        "meanRating": 7.5753846153846185
+      },
+      "1932": {
+        "hitRate": 0.4588815789473684,
+        "meanRating": 7.58947368421053
+      },
+      "1933": {
+        "hitRate": 0.4511173184357542,
+        "meanRating": 7.607821229050281
+      },
+      "1934": {
+        "hitRate": 0.44543147208121825,
+        "meanRating": 7.616751269035538
+      },
+      "1935": {
+        "hitRate": 0.44642857142857145,
+        "meanRating": 7.634285714285718
+      },
+      "1936": {
+        "hitRate": 0.44288793103448276,
+        "meanRating": 7.632758620689656
+      },
+      "1937": {
+        "hitRate": 0.441699604743083,
+        "meanRating": 7.6399209486165995
+      },
+      "1938": {
+        "hitRate": 0.4542910447761194,
+        "meanRating": 7.669029850746269
+      },
+      "1939": {
+        "hitRate": 0.460387323943662,
+        "meanRating": 7.672535211267606
+      },
+      "1940": {
+        "hitRate": 0.46824104234527686,
+        "meanRating": 7.682410423452769
+      },
+      "1941": {
+        "hitRate": 0.47629969418960244,
+        "meanRating": 7.705810397553514
+      },
+      "1942": {
+        "hitRate": 0.4606353591160221,
+        "meanRating": 7.688950276243088
+      },
+      "1943": {
+        "hitRate": 0.45844327176781,
+        "meanRating": 7.674934036939304
+      },
+      "1944": {
+        "hitRate": 0.4440874035989717,
+        "meanRating": 7.674293059125961
+      },
+      "1945": {
+        "hitRate": 0.44106699751861045,
+        "meanRating": 7.675186104218361
+      },
+      "1946": {
+        "hitRate": 0.44702380952380955,
+        "meanRating": 7.692857142857145
+      },
+      "1947": {
+        "hitRate": 0.45417633410672853,
+        "meanRating": 7.692575406032483
+      },
+      "1948": {
+        "hitRate": 0.44538288288288286,
+        "meanRating": 7.674099099099104
+      },
+      "1949": {
+        "hitRate": 0.44745222929936307,
+        "meanRating": 7.683227176220811
+      },
+      "1950": {
+        "hitRate": 0.4391089108910891,
+        "meanRating": 7.670693069306933
+      },
+      "1951": {
+        "hitRate": 0.43620037807183365,
+        "meanRating": 7.677693761814747
+      },
+      "1952": {
+        "hitRate": 0.4294171220400729,
+        "meanRating": 7.667030965391622
+      },
+      "1953": {
+        "hitRate": 0.41942508710801396,
+        "meanRating": 7.651567944250874
+      },
+      "1954": {
+        "hitRate": 0.4110655737704918,
+        "meanRating": 7.633770491803279
+      },
+      "1955": {
+        "hitRate": 0.39111635220125784,
+        "meanRating": 7.600628930817613
+      },
+      "1956": {
+        "hitRate": 0.37369597615499256,
+        "meanRating": 7.574664679582714
+      },
+      "1957": {
+        "hitRate": 0.36432706222865413,
+        "meanRating": 7.5554269175108555
+      },
+      "1958": {
+        "hitRate": 0.3543994413407821,
+        "meanRating": 7.543435754189948
+      },
+      "1959": {
+        "hitRate": 0.3504704301075269,
+        "meanRating": 7.536827956989246
+      },
+      "1960": {
+        "hitRate": 0.34529860228716647,
+        "meanRating": 7.521219822109271
+      },
+      "1961": {
+        "hitRate": 0.34539473684210525,
+        "meanRating": 7.512081339712915
+      },
+      "1962": {
+        "hitRate": 0.33420441347270613,
+        "meanRating": 7.505226480836231
+      },
+      "1963": {
+        "hitRate": 0.33864653243847875,
+        "meanRating": 7.508836689038023
+      },
+      "1964": {
+        "hitRate": 0.3240540540540541,
+        "meanRating": 7.479783783783776
+      },
+      "1965": {
+        "hitRate": 0.31691253951527926,
+        "meanRating": 7.465226554267646
+      },
+      "1966": {
+        "hitRate": 0.3046714579055442,
+        "meanRating": 7.4285420944558505
+      },
+      "1967": {
+        "hitRate": 0.2999502982107356,
+        "meanRating": 7.4085487077534795
+      },
+      "1968": {
+        "hitRate": 0.2921103581800581,
+        "meanRating": 7.382478218780249
+      },
+      "1969": {
+        "hitRate": 0.28127962085308056,
+        "meanRating": 7.358009478672981
+      },
+      "1970": {
+        "hitRate": 0.27691947565543074,
+        "meanRating": 7.330617977528087
+      },
+      "1971": {
+        "hitRate": 0.26797235023041477,
+        "meanRating": 7.294193548387092
+      },
+      "1972": {
+        "hitRate": 0.2612309074573225,
+        "meanRating": 7.283647798742132
+      },
+      "1973": {
+        "hitRate": 0.2526246719160105,
+        "meanRating": 7.2517935258092665
+      },
+      "1974": {
+        "hitRate": 0.24722696245733788,
+        "meanRating": 7.2309726962457255
+      },
+      "1975": {
+        "hitRate": 0.23601836393989983,
+        "meanRating": 7.202838063439055
+      },
+      "1976": {
+        "hitRate": 0.2236842105263158,
+        "meanRating": 7.1677527151211295
+      },
+      "1977": {
+        "hitRate": 0.21263200649878147,
+        "meanRating": 7.125101543460594
+      },
+      "1978": {
+        "hitRate": 0.1974,
+        "meanRating": 7.070639999999995
+      },
+      "1979": {
+        "hitRate": 0.18715415019762846,
+        "meanRating": 7.027747035573118
+      },
+      "1980": {
+        "hitRate": 0.1821870170015456,
+        "meanRating": 6.998995363214839
+      },
+      "1981": {
+        "hitRate": 0.17290249433106575,
+        "meanRating": 6.95623582766439
+      },
+      "1982": {
+        "hitRate": 0.15860413589364844,
+        "meanRating": 6.91831610044312
+      },
+      "1983": {
+        "hitRate": 0.1490315638450502,
+        "meanRating": 6.878120516499279
+      },
+      "1984": {
+        "hitRate": 0.1421875,
+        "meanRating": 6.824166666666662
+      },
+      "1985": {
+        "hitRate": 0.1379946344735077,
+        "meanRating": 6.797384305835
+      },
+      "1986": {
+        "hitRate": 0.13334403080872914,
+        "meanRating": 6.744672657252878
+      },
+      "1987": {
+        "hitRate": 0.1269278223318939,
+        "meanRating": 6.687168414558905
+      },
+      "1988": {
+        "hitRate": 0.1228763913298184,
+        "meanRating": 6.6535442296426375
+      },
+      "1989": {
+        "hitRate": 0.11707795849691531,
+        "meanRating": 6.614021312394834
+      },
+      "1990": {
+        "hitRate": 0.1150190114068441,
+        "meanRating": 6.569581749049425
+      },
+      "1991": {
+        "hitRate": 0.10869004641567818,
+        "meanRating": 6.52686952037132
+      },
+      "1992": {
+        "hitRate": 0.10823849579416131,
+        "meanRating": 6.502869866402771
+      },
+      "1993": {
+        "hitRate": 0.10506901475487863,
+        "meanRating": 6.47896239885769
+      },
+      "1994": {
+        "hitRate": 0.10646258503401361,
+        "meanRating": 6.464943310657597
+      },
+      "1995": {
+        "hitRate": 0.10257798960138648,
+        "meanRating": 6.409445407279038
+      },
+      "1996": {
+        "hitRate": 0.10324514262091773,
+        "meanRating": 6.395245969408852
+      },
+      "1997": {
+        "hitRate": 0.1021515988945914,
+        "meanRating": 6.3629293328069565
+      },
+      "1998": {
+        "hitRate": 0.10236294896030246,
+        "meanRating": 6.3459357277882855
+      },
+      "1999": {
+        "hitRate": 0.0981622998544396,
+        "meanRating": 6.331404657933047
+      },
+      "2000": {
+        "hitRate": 0.09553198887343532,
+        "meanRating": 6.304346314325454
+      },
+      "2001": {
+        "hitRate": 0.09106903485254692,
+        "meanRating": 6.281802949061674
+      },
+      "2002": {
+        "hitRate": 0.0908287825248956,
+        "meanRating": 6.264439447478325
+      },
+      "2003": {
+        "hitRate": 0.08796725362990424,
+        "meanRating": 6.235094223046033
+      },
+      "2004": {
+        "hitRate": 0.0842238052834669,
+        "meanRating": 6.213268032056994
+      },
+      "2005": {
+        "hitRate": 0.08195224719101124,
+        "meanRating": 6.203623595505633
+      },
+      "2006": {
+        "hitRate": 0.07823813354786806,
+        "meanRating": 6.189085545722729
+      },
+      "2007": {
+        "hitRate": 0.07345881758463871,
+        "meanRating": 6.173370389085424
+      },
+      "2008": {
+        "hitRate": 0.07111402047131635,
+        "meanRating": 6.164722685075009
+      },
+      "2009": {
+        "hitRate": 0.06722736509370061,
+        "meanRating": 6.143779634228965
+      },
+      "2010": {
+        "hitRate": 0.0642964392964393,
+        "meanRating": 6.138502788502806
+      },
+      "2011": {
+        "hitRate": 0.062091169255928044,
+        "meanRating": 6.136140637775966
+      },
+      "2012": {
+        "hitRate": 0.061083984375,
+        "meanRating": 6.1340624999999935
+      },
+      "2013": {
+        "hitRate": 0.05941286113699907,
+        "meanRating": 6.127847157502315
+      },
+      "2014": {
+        "hitRate": 0.06025641025641026,
+        "meanRating": 6.125817860300601
+      },
+      "2015": {
+        "hitRate": 0.05793398123324397,
+        "meanRating": 6.1210623324396805
+      },
+      "2016": {
+        "hitRate": 0.058717866836979084,
+        "meanRating": 6.125834264729363
+      },
+      "2017": {
+        "hitRate": 0.05933170954483179,
+        "meanRating": 6.127599330187234
+      },
+      "2018": {
+        "hitRate": 0.059957873329459614,
+        "meanRating": 6.13497966298662
+      },
+      "2019": {
+        "hitRate": 0.06152303223129064,
+        "meanRating": 6.149882418038453
+      },
+      "2020": {
+        "hitRate": 0.06195724782899131,
+        "meanRating": 6.16740146960589
+      },
+      "2021": {
+        "hitRate": 0.06225257323832146,
+        "meanRating": 6.174491950382704
+      },
+      "2022": {
+        "hitRate": 0.06351546121593292,
+        "meanRating": 6.188102725366883
+      },
+      "2023": {
+        "hitRate": 0.06452553798288825,
+        "meanRating": 6.201866735805043
+      },
+      "2024": {
+        "hitRate": 0.06638399792853444,
+        "meanRating": 6.219756602796451
+      },
+      "2025": {
+        "hitRate": 0.06686841077704021,
+        "meanRating": 6.231615254457868
+      },
+      "2026": {
+        "hitRate": 0.06732797258107039,
+        "meanRating": 6.239849723174245
+      },
+      "2027": {
+        "hitRate": 0.0697840260798696,
+        "meanRating": 6.255080141265943
+      }
+    },
+    "servingEra": {
+      "year": 2026,
+      "hitRate": 0.06732797258107039,
+      "meanRating": 6.239849723174245,
+      "sampleSize": 7561
+    },
+    "genreTable": {
+      "12": {
+        "hitRate": 0.07462217159748087,
+        "meanRating": 6.298702562974632,
+        "sampleSize": 1026
+      },
+      "14": {
+        "hitRate": 0.07076883170578688,
+        "meanRating": 6.330758043908756,
+        "sampleSize": 746
+      },
+      "16": {
+        "hitRate": 0.1388663999360683,
+        "meanRating": 6.78440649205447,
+        "sampleSize": 646
+      },
+      "18": {
+        "hitRate": 0.09229705095853263,
+        "meanRating": 6.576397423825835,
+        "sampleSize": 3440
+      },
+      "27": {
+        "hitRate": 0.013023820366293341,
+        "meanRating": 5.75852595861823,
+        "sampleSize": 1018
+      },
+      "28": {
+        "hitRate": 0.05112070239278254,
+        "meanRating": 6.0013137271376165,
+        "sampleSize": 1760
+      },
+      "35": {
+        "hitRate": 0.0376513655833136,
+        "meanRating": 6.090098224836455,
+        "sampleSize": 2597
+      },
+      "36": {
+        "hitRate": 0.11075665699973636,
+        "meanRating": 6.789302880369817,
+        "sampleSize": 455
+      },
+      "37": {
+        "hitRate": 0.06953598734510939,
+        "meanRating": 6.352238333772729,
+        "sampleSize": 70
+      },
+      "53": {
+        "hitRate": 0.03832990096014942,
+        "meanRating": 5.94690126885583,
+        "sampleSize": 1976
+      },
+      "80": {
+        "hitRate": 0.06022192440265206,
+        "meanRating": 6.19610276239856,
+        "sampleSize": 1020
+      },
+      "99": {
+        "hitRate": 0.282418057882517,
+        "meanRating": 7.243915255606674,
+        "sampleSize": 188
+      },
+      "878": {
+        "hitRate": 0.06917013635353021,
+        "meanRating": 6.092040303445225,
+        "sampleSize": 808
+      },
+      "9648": {
+        "hitRate": 0.04646930851598344,
+        "meanRating": 6.142181411238335,
+        "sampleSize": 651
+      },
+      "10402": {
+        "hitRate": 0.15067985073428036,
+        "meanRating": 6.764842234374389,
+        "sampleSize": 219
+      },
+      "10749": {
+        "hitRate": 0.06218894095998536,
+        "meanRating": 6.234963806484652,
+        "sampleSize": 1018
+      },
+      "10751": {
+        "hitRate": 0.0548310089253711,
+        "meanRating": 6.302234527233788,
+        "sampleSize": 652
+      },
+      "10752": {
+        "hitRate": 0.08741701219950626,
+        "meanRating": 6.506149030510742,
+        "sampleSize": 215
+      },
+      "10770": {
+        "hitRate": 0.06232308802220327,
+        "meanRating": 6.185201421631432,
+        "sampleSize": 69
+      }
+    },
+    "ratingDevSd": 1.2592026579928037,
+    "ratingDevWeights": {
+      "actor": 1.9408736706727256,
+      "director": 2.1282309255389684,
+      "writer": 0,
+      "producer": 0,
+      "editor": 0,
+      "cinematographer": 0,
+      "composer": 0,
+      "production_designer": 0,
+      "costume_designer": 0,
+      "casting_director": 0
+    },
+    "driftSdByHorizon": {
+      "base": 0.3266917979750356,
+      "perYear": 0.009542026450138604,
+      "fittedThrough": 2009
+    }
+  },
+  "dataset": {
+    "films": 18021,
+    "rosterCredits": 165105,
+    "firstYear": 1913,
+    "lastYear": 2026
+  },
+  "split": {
+    "trainFrom": 1965,
+    "trainTo": 2009,
+    "testFrom": 2010,
+    "testTo": 2026,
+    "trainFilms": 8189,
+    "trainHits": 761,
+    "trainHitRate": 0.092929539626328,
+    "testFilms": 8231,
+    "testHits": 561,
+    "testHitRate": 0.06815696756165715,
+    "testFilmsScored": 4063,
+    "testHitsScored": 422,
+    "refusals": {
+      "NO_DIRECTOR": 2697,
+      "TOO_FEW_PEOPLE": 1165,
+      "NO_TRACK_RECORD": 37,
+      "EMPTY_ROSTER": 269
+    },
+    "validationFrom": 1990,
+    "validationTo": 2009,
+    "eligibility": {
+      "minRosterEntries": 5,
+      "trainEligible": 5380,
+      "trainTotal": 8189,
+      "testEligible": 4100,
+      "testTotal": 8231,
+      "testEligibleHits": 431,
+      "testPeopleDistribution": [
+        {
+          "atLeast": 2,
+          "films": 6323
+        },
+        {
+          "atLeast": 3,
+          "films": 5245
+        },
+        {
+          "atLeast": 4,
+          "films": 4235
+        },
+        {
+          "atLeast": 5,
+          "films": 4100
+        },
+        {
+          "atLeast": 6,
+          "films": 4060
+        },
+        {
+          "atLeast": 7,
+          "films": 4003
+        },
+        {
+          "atLeast": 8,
+          "films": 3916
+        },
+        {
+          "atLeast": 10,
+          "films": 3609
+        },
+        {
+          "atLeast": 12,
+          "films": 3003
+        }
+      ],
+      "testWithoutDirector": 2966,
+      "testWithoutGenre": 0
+    }
+  },
+  "backtest": {
+    "beatsBaseline": true,
+    "bar": {
+      "criteria": [
+        {
+          "id": "discrimination",
+          "description": "95% bootstrap CI lower bound on holdout AUC > 0.6",
+          "measured": 0.7565381330943531,
+          "threshold": 0.6,
+          "pass": true
+        },
+        {
+          "id": "probabilistic-skill",
+          "description": "Brier skill score against the constant base-rate forecast > 0.05",
+          "measured": 0.07656314356918525,
+          "threshold": 0.05,
+          "pass": true
+        },
+        {
+          "id": "usable-ranking",
+          "description": "top-decile hit rate at least 2x the base rate",
+          "measured": 2.9806467389405777,
+          "threshold": 2,
+          "pass": true
+        },
+        {
+          "id": "calibration",
+          "description": "mean absolute calibration error across deciles <= 0.05",
+          "measured": 0.024345015998031,
+          "threshold": 0.05,
+          "pass": true
+        }
+      ],
+      "statement": "All four criteria must pass. Accuracy at a 0.5 threshold is reported but is deliberately not a criterion: at an 8% base rate, always predicting \"not a hit\" already scores about 92%, so accuracy cannot separate a useful model from a useless one."
+    },
+    "headline": {
+      "auc": 0.7765434083392017,
+      "aucCiLow": 0.7565381330943531,
+      "aucCiHigh": 0.7976009300359332,
+      "brier": 0.08606057116908698,
+      "brierBaseline": 0.09319594574308045,
+      "brierSkillScore": 0.07656314356918525,
+      "logLoss": 0.2920265052111355,
+      "accuracyAtHalf": 0.8944129953236525,
+      "accuracyAtBaseRate": 0.7157272951021413,
+      "baselineAccuracy": 0.8961358602018213,
+      "accuracyMarginAtHalf": -0.0017228648781688616,
+      "accuracyMarginAtBaseRate": -0.18040856509968006,
+      "topDecileHitRate": 0.3095823095823096,
+      "topDecileLift": 2.9806467389405777,
+      "bottomDecileHitRate": 0.002457002457002457,
+      "calibrationError": 0.024345015998031,
+      "maxDecileError": 0.054528750000000015,
+      "decilesWithinObservedCi": 5,
+      "worstDecileSignedError": 0.054528750000000015,
+      "worstDecile": 10,
+      "decileIntervalCoverage": 1,
+      "probabilityBandNominalLevel": 0.8,
+      "precisionAtBaseRate": 0.2161115414407436,
+      "recallAtBaseRate": 0.6611374407582938,
+      "confusionAtBaseRate": {
+        "tp": 279,
+        "fp": 1012,
+        "tn": 2629,
+        "fn": 143,
+        "precision": 0.2161115414407436,
+        "recall": 0.6611374407582938
+      }
+    },
+    "calibrationDeciles": [
+      {
+        "decile": 1,
+        "count": 407,
+        "meanPredicted": 0.013040540540540541,
+        "observed": 0.002457002457002457,
+        "observedCiLow": 0.00043384184977681854,
+        "observedCiHigh": 0.013784776712705655,
+        "meanIntervalLow": 0.0013977886977886982,
+        "meanIntervalHigh": 0.1290719901719901,
+        "inInterval": true
+      },
+      {
+        "decile": 2,
+        "count": 407,
+        "meanPredicted": 0.023485749385749377,
+        "observed": 0.004914004914004914,
+        "observedCiLow": 0.0013486051545460005,
+        "observedCiHigh": 0.017738069612566187,
+        "meanIntervalLow": 0.003146928746928747,
+        "meanIntervalHigh": 0.1845299754299754,
+        "inInterval": true
+      },
+      {
+        "decile": 3,
+        "count": 407,
+        "meanPredicted": 0.033055528255528266,
+        "observed": 0.029484029484029485,
+        "observedCiLow": 0.016944901798653027,
+        "observedCiHigh": 0.05082233501475631,
+        "meanIntervalLow": 0.005461425061425064,
+        "meanIntervalHigh": 0.2096719901719902,
+        "inInterval": true
+      },
+      {
+        "decile": 4,
+        "count": 407,
+        "meanPredicted": 0.04303832923832917,
+        "observed": 0.03931203931203931,
+        "observedCiLow": 0.02434033296903417,
+        "observedCiHigh": 0.06289912866289403,
+        "meanIntervalLow": 0.008583538083538084,
+        "meanIntervalHigh": 0.22844447174447147,
+        "inInterval": true
+      },
+      {
+        "decile": 5,
+        "count": 407,
+        "meanPredicted": 0.054034398034398065,
+        "observed": 0.05405405405405406,
+        "observedCiLow": 0.035964012652015424,
+        "observedCiHigh": 0.08048378620769109,
+        "meanIntervalLow": 0.011877886977886968,
+        "meanIntervalHigh": 0.25185380835380816,
+        "inInterval": true
+      },
+      {
+        "decile": 6,
+        "count": 407,
+        "meanPredicted": 0.06797297297297299,
+        "observed": 0.10073710073710074,
+        "observedCiLow": 0.07512768044258951,
+        "observedCiHigh": 0.1338131863050816,
+        "meanIntervalLow": 0.015094348894348903,
+        "meanIntervalHigh": 0.29440982800982807,
+        "inInterval": true
+      },
+      {
+        "decile": 7,
+        "count": 407,
+        "meanPredicted": 0.08643218673218665,
+        "observed": 0.1375921375921376,
+        "observedCiLow": 0.10749912562876739,
+        "observedCiHigh": 0.17446258418834942,
+        "meanIntervalLow": 0.022147665847665855,
+        "meanIntervalHigh": 0.32906142506142455,
+        "inInterval": true
+      },
+      {
+        "decile": 8,
+        "count": 407,
+        "meanPredicted": 0.11721498771498765,
+        "observed": 0.16461916461916462,
+        "observedCiLow": 0.13175903954423074,
+        "observedCiHigh": 0.20375128852381294,
+        "meanIntervalLow": 0.028597788697788697,
+        "meanIntervalHigh": 0.410362162162162,
+        "inInterval": true
+      },
+      {
+        "decile": 9,
+        "count": 407,
+        "meanPredicted": 0.17737764127764147,
+        "observed": 0.19901719901719903,
+        "observedCiLow": 0.1631212524569776,
+        "observedCiHigh": 0.24054186247588216,
+        "meanIntervalLow": 0.050691154791154686,
+        "meanIntervalHigh": 0.4915710073710071,
+        "inInterval": true
+      },
+      {
+        "decile": 10,
+        "count": 400,
+        "meanPredicted": 0.36452875,
+        "observed": 0.31,
+        "observedCiLow": 0.26666296102378073,
+        "observedCiHigh": 0.3569518424040979,
+        "meanIntervalLow": 0.12576349999999997,
+        "meanIntervalHigh": 0.6994312500000004,
+        "inInterval": true
+      }
+    ],
+    "ratingProjection": {
+      "mae": 0.8266034949544683,
+      "rmse": 1.043256995543137,
+      "baselineMae": 0.9666340142751664,
+      "baselineRmse": 1.1732384114790249,
+      "maeImprovement": 0.1400305193206981,
+      "intervalCoverage": 0.8107309869554516,
+      "nominalIntervalLevel": 0.8,
+      "residualSd": 1.0437035324446697
+    },
+    "byConfidence": {
+      "low": {
+        "n": 3160,
+        "hits": 308,
+        "auc": 0.778227514070782,
+        "brier": 0.08134859172468338,
+        "meanWidth": 30.042015822784773,
+        "observedRate": 0.09746835443037975,
+        "meanPredicted": 0.08328167721518982
+      },
+      "moderate": {
+        "n": 745,
+        "hits": 88,
+        "auc": 0.7818510446935104,
+        "brier": 0.09771827314093964,
+        "meanWidth": 28.964348993288603,
+        "observedRate": 0.11812080536912752,
+        "meanPredicted": 0.14696013422818782
+      },
+      "high": {
+        "n": 158,
+        "hits": 26,
+        "auc": 0.7507284382284383,
+        "brier": 0.1253318817721519,
+        "meanWidth": 21.405316455696205,
+        "observedRate": 0.16455696202531644,
+        "meanPredicted": 0.1501683544303797
+      }
+    },
+    "strata": [
+      {
+        "label": "5-9 people",
+        "n": 471,
+        "hits": 66,
+        "auc": 0.8085484474373363,
+        "brier": 0.10571110751592361,
+        "observedRate": 0.14012738853503184,
+        "meanPredicted": 0.10454182590233546
+      },
+      {
+        "label": "10+ people",
+        "n": 3592,
+        "hits": 356,
+        "auc": 0.7721654907570729,
+        "brier": 0.08348390006124717,
+        "observedRate": 0.09910913140311804,
+        "meanPredicted": 0.09664331848552331
+      },
+      {
+        "label": "3-4 roles filled",
+        "n": 155,
+        "hits": 18,
+        "auc": 0.6944444444444444,
+        "brier": 0.09699112761290322,
+        "observedRate": 0.11612903225806452,
+        "meanPredicted": 0.09381161290322583
+      },
+      {
+        "label": "5+ roles filled",
+        "n": 3908,
+        "hits": 404,
+        "auc": 0.7794702094353271,
+        "brier": 0.085627040910952,
+        "observedRate": 0.10337768679631525,
+        "meanPredicted": 0.09770757420675535
+      },
+      {
+        "label": ">= 1 thin record",
+        "n": 4063,
+        "hits": 422,
+        "auc": 0.7765434083392017,
+        "brier": 0.08606057116908698,
+        "observedRate": 0.10386413979817868,
+        "meanPredicted": 0.09755894659118872
+      },
+      {
+        "label": ">= 3 thin records",
+        "n": 4042,
+        "hits": 417,
+        "auc": 0.774445050855867,
+        "brier": 0.08606374476991598,
+        "observedRate": 0.10316674913409203,
+        "meanPredicted": 0.09694205838693706
+      },
+      {
+        "label": "shared credits >= 30%",
+        "n": 1166,
+        "hits": 136,
+        "auc": 0.798715019988578,
+        "brier": 0.0918890346569468,
+        "observedRate": 0.11663807890222985,
+        "meanPredicted": 0.09640385934819892
+      },
+      {
+        "label": "shared credits < 30%",
+        "n": 2897,
+        "hits": 286,
+        "auc": 0.7671879059278524,
+        "brier": 0.08371470012081449,
+        "observedRate": 0.09872281670693821,
+        "meanPredicted": 0.09802385226095936
+      },
+      {
+        "label": "2010-2017",
+        "n": 2099,
+        "hits": 210,
+        "auc": 0.7806738259094003,
+        "brier": 0.08239580247260606,
+        "observedRate": 0.10004764173415913,
+        "meanPredicted": 0.08820176274416401
+      },
+      {
+        "label": "2018+",
+        "n": 1964,
+        "hits": 212,
+        "auc": 0.7718106530541914,
+        "brier": 0.089977246064155,
+        "observedRate": 0.1079429735234216,
+        "meanPredicted": 0.10755931771894099
+      },
+      {
+        "label": "director < 8 prior films",
+        "n": 2681,
+        "hits": 322,
+        "auc": 0.7540205477107628,
+        "brier": 0.0995600136404325,
+        "observedRate": 0.12010443864229765,
+        "meanPredicted": 0.09593297277135385
+      },
+      {
+        "label": "director >= 8 prior films",
+        "n": 1382,
+        "hits": 100,
+        "auc": 0.8448478939157567,
+        "brier": 0.05987243421852388,
+        "observedRate": 0.0723589001447178,
+        "meanPredicted": 0.10071324167872636
+      }
+    ],
+    "widthByRosterSize": [
+      {
+        "rolesFilled": 3,
+        "n": 43,
+        "meanWidth": 15.07953488372093,
+        "meanUnmeasuredRoles": 0,
+        "localNeighbourhoodCoverage": 0.5581395348837209,
+        "observedRate": 0.06976744186046512,
+        "meanPredicted": 0.08197209302325581
+      },
+      {
+        "rolesFilled": 4,
+        "n": 98,
+        "meanWidth": 19.423367346938782,
+        "meanUnmeasuredRoles": 0.01020408163265306,
+        "localNeighbourhoodCoverage": 0.8571428571428571,
+        "observedRate": 0.14285714285714285,
+        "meanPredicted": 0.10106938775510212
+      },
+      {
+        "rolesFilled": 5,
+        "n": 180,
+        "meanWidth": 19.540111111111113,
+        "meanUnmeasuredRoles": 0.06666666666666667,
+        "localNeighbourhoodCoverage": 0.7722222222222223,
+        "observedRate": 0.16111111111111112,
+        "meanPredicted": 0.09416555555555552
+      },
+      {
+        "rolesFilled": 6,
+        "n": 285,
+        "meanWidth": 24.402385964912277,
+        "meanUnmeasuredRoles": 0.15789473684210525,
+        "localNeighbourhoodCoverage": 0.8315789473684211,
+        "observedRate": 0.15087719298245614,
+        "meanPredicted": 0.11939263157894743
+      },
+      {
+        "rolesFilled": 7,
+        "n": 411,
+        "meanWidth": 25.24766423357665,
+        "meanUnmeasuredRoles": 0.25790754257907544,
+        "localNeighbourhoodCoverage": 0.9245742092457421,
+        "observedRate": 0.1386861313868613,
+        "meanPredicted": 0.09899172749391723
+      },
+      {
+        "rolesFilled": 8,
+        "n": 673,
+        "meanWidth": 27.092377414561668,
+        "meanUnmeasuredRoles": 0.5794947994056464,
+        "localNeighbourhoodCoverage": 0.9450222882615156,
+        "observedRate": 0.09955423476968796,
+        "meanPredicted": 0.09684606240713227
+      },
+      {
+        "rolesFilled": 9,
+        "n": 1020,
+        "meanWidth": 32.140882352941205,
+        "meanUnmeasuredRoles": 0.7970588235294118,
+        "localNeighbourhoodCoverage": 0.9794117647058823,
+        "observedRate": 0.10882352941176471,
+        "meanPredicted": 0.10689686274509791
+      },
+      {
+        "rolesFilled": 10,
+        "n": 1339,
+        "meanWidth": 33.8273935772965,
+        "meanUnmeasuredRoles": 1,
+        "localNeighbourhoodCoverage": 0.9887976101568334,
+        "observedRate": 0.07244212098581031,
+        "meanPredicted": 0.08660694548170281
+      }
+    ],
+    "bandCoverage": {
+      "note": "Measured for #198. The band is a nominal 80% interval on the model's estimate of a film's hit probability, not a prediction interval for one film's binary outcome, so every test here is a group test. Which group makes the test valid is the whole question.",
+      "nominalLevel": 0.8,
+      "zInterval": 1.2816,
+      "binnedCoverage": 1,
+      "binnedCoverageFine": 0.9,
+      "rosterStrataCovered": 8,
+      "rosterStrataMeasured": 8,
+      "localNeighbourhoodCoverage": 0.8495575221238938,
+      "localNeighbourhoodCeiling": 0.9321533923303835,
+      "localNeighbourhoodCoverageV1": 0.8633235004916421,
+      "holdoutDriftRms": 0.24690147301585083,
+      "bandDriftAtServingHorizon": 0.4889062476273919,
+      "bandDriftFlat": 0.2569407795731555,
+      "meanWidthAtServingHorizon": 30.268719147545475,
+      "meanWidthWithFlatTau": 28.388049406193534,
+      "servingHorizonBand": {
+        "note": "The band a user sees is the one at the serving horizon, not the one a 2010 holdout film got. `meanWidthWithFlatTau` is what the band would be if drift stayed the single in-sample scalar it was before #198.",
+        "servingYear": 2026,
+        "horizon": 17,
+        "driftSdAtServingHorizon": 0.4889062476273919,
+        "driftSdFlat": 0.2569407795731555,
+        "meanWidthAtServingHorizon": 30.268719147545475,
+        "meanWidthWithFlatTau": 28.388049406193534,
+        "byRosterSize": [
+          {
+            "rolesFilled": 3,
+            "n": 43,
+            "meanWidthAsScored": 15.07953488372093,
+            "meanWidthAtServingHorizon": 16.313267396595656,
+            "meanWidthWithFlatTau": 13.588892322194807
+          },
+          {
+            "rolesFilled": 4,
+            "n": 98,
+            "meanWidthAsScored": 19.423367346938782,
+            "meanWidthAtServingHorizon": 20.628711850469564,
+            "meanWidthWithFlatTau": 17.738875032443353
+          },
+          {
+            "rolesFilled": 5,
+            "n": 180,
+            "meanWidthAsScored": 19.540111111111113,
+            "meanWidthAtServingHorizon": 20.631696087308406,
+            "meanWidthWithFlatTau": 17.944777491847134
+          },
+          {
+            "rolesFilled": 6,
+            "n": 285,
+            "meanWidthAsScored": 24.402385964912277,
+            "meanWidthAtServingHorizon": 25.500300340364024,
+            "meanWidthWithFlatTau": 22.799001526333566
+          },
+          {
+            "rolesFilled": 7,
+            "n": 411,
+            "meanWidthAsScored": 25.24766423357665,
+            "meanWidthAtServingHorizon": 26.202935001198377,
+            "meanWidthWithFlatTau": 23.855365080573975
+          },
+          {
+            "rolesFilled": 8,
+            "n": 673,
+            "meanWidthAsScored": 27.092377414561668,
+            "meanWidthAtServingHorizon": 27.898424030527742,
+            "meanWidthWithFlatTau": 25.906541705885008
+          },
+          {
+            "rolesFilled": 9,
+            "n": 1020,
+            "meanWidthAsScored": 32.140882352941205,
+            "meanWidthAtServingHorizon": 32.80933949153322,
+            "meanWidthWithFlatTau": 31.09145594097391
+          },
+          {
+            "rolesFilled": 10,
+            "n": 1339,
+            "meanWidthAsScored": 33.8273935772965,
+            "meanWidthAtServingHorizon": 34.40164209121825,
+            "meanWidthWithFlatTau": 32.99129868688744
+          }
+        ]
+      },
+      "localNeighbourhood": {
+        "method": "For each film: the observed hit rate among films in the same roster-size stratum whose predicted probability is within 2 points, compared against that film's own band. This is the metric #198 cites.",
+        "v2": {
+          "coverage": 0.8495575221238938,
+          "ceiling": 0.9321533923303835,
+          "filmsScored": 1017,
+          "medianNeighbourhoodFilms": 56,
+          "byRosterSize": [
+            {
+              "rolesFilled": 3,
+              "n": 43,
+              "coverage": 0.5581395348837209,
+              "meanNeighbourhoodFilms": 13.976744186046512,
+              "ceiling": 0.6511627906976745
+            },
+            {
+              "rolesFilled": 4,
+              "n": 98,
+              "coverage": 0.8571428571428571,
+              "meanNeighbourhoodFilms": 22.510204081632654,
+              "ceiling": 0.9081632653061225
+            },
+            {
+              "rolesFilled": 5,
+              "n": 180,
+              "coverage": 0.7722222222222223,
+              "meanNeighbourhoodFilms": 42.84444444444444,
+              "ceiling": 0.95
+            },
+            {
+              "rolesFilled": 6,
+              "n": 285,
+              "coverage": 0.8315789473684211,
+              "meanNeighbourhoodFilms": 62.26315789473684,
+              "ceiling": 0.9333333333333333
+            },
+            {
+              "rolesFilled": 7,
+              "n": 411,
+              "coverage": 0.9245742092457421,
+              "meanNeighbourhoodFilms": 100.60583941605839,
+              "ceiling": 0.9586374695863747
+            }
+          ]
+        },
+        "v1": {
+          "coverage": 0.8633235004916421,
+          "ceiling": 0.9311701081612586,
+          "filmsScored": 1017,
+          "medianNeighbourhoodFilms": 48,
+          "byRosterSize": [
+            {
+              "rolesFilled": 3,
+              "n": 43,
+              "coverage": 0.37209302325581395,
+              "meanNeighbourhoodFilms": 11.232558139534884,
+              "ceiling": 0.4418604651162791
+            },
+            {
+              "rolesFilled": 4,
+              "n": 98,
+              "coverage": 0.8367346938775511,
+              "meanNeighbourhoodFilms": 19,
+              "ceiling": 0.9081632653061225
+            },
+            {
+              "rolesFilled": 5,
+              "n": 180,
+              "coverage": 0.8111111111111111,
+              "meanNeighbourhoodFilms": 36.955555555555556,
+              "ceiling": 0.9777777777777777
+            },
+            {
+              "rolesFilled": 6,
+              "n": 285,
+              "coverage": 0.8807017543859649,
+              "meanNeighbourhoodFilms": 50.642105263157895,
+              "ceiling": 0.9473684210526315
+            },
+            {
+              "rolesFilled": 7,
+              "n": 411,
+              "coverage": 0.9318734793187348,
+              "meanNeighbourhoodFilms": 86.7956204379562,
+              "ceiling": 0.9562043795620438
+            }
+          ]
+        },
+        "ceilingNote": "A neighbourhood with no hits has an observed rate of exactly 0. The band's lower bound is a probability and is never 0, so those films cannot be covered by any band, however wide. `ceiling` is the share of films whose neighbourhood contains at least one hit — the largest coverage this metric can report on this data."
+      },
+      "binned": {
+        "method": "Equal-count bins by predicted probability. `coverage` = share of bins whose observed rate is inside the mean band of its films; `coverageAllowingObservedCi` = share where the observed rate's 95% Wilson interval overlaps the band.",
+        "deciles": {
+          "bins": 10,
+          "meanBinFilms": 406.3,
+          "coverage": 1,
+          "coverageAllowingObservedCi": 1,
+          "rows": [
+            {
+              "bin": 1,
+              "n": 407,
+              "meanPredicted": 0.013040540540540541,
+              "observed": 0.002457002457002457,
+              "bandLow": 0.001396747533266824,
+              "bandHigh": 0.12907470173635863,
+              "inside": true,
+              "observedCiLow": 0.00043384184977681854,
+              "observedCiHigh": 0.013784776712705655,
+              "overlapsBand": true
+            },
+            {
+              "bin": 2,
+              "n": 407,
+              "meanPredicted": 0.023485749385749377,
+              "observed": 0.004914004914004914,
+              "bandLow": 0.0031497801263570616,
+              "bandHigh": 0.1845549344935244,
+              "inside": true,
+              "observedCiLow": 0.0013486051545460005,
+              "observedCiHigh": 0.017738069612566187,
+              "overlapsBand": true
+            },
+            {
+              "bin": 3,
+              "n": 407,
+              "meanPredicted": 0.033055528255528266,
+              "observed": 0.029484029484029485,
+              "bandLow": 0.005461107799426512,
+              "bandHigh": 0.20966328016866403,
+              "inside": true,
+              "observedCiLow": 0.016944901798653027,
+              "observedCiHigh": 0.05082233501475631,
+              "overlapsBand": true
+            },
+            {
+              "bin": 4,
+              "n": 407,
+              "meanPredicted": 0.04303832923832917,
+              "observed": 0.03931203931203931,
+              "bandLow": 0.008582858869870742,
+              "bandHigh": 0.22844613429204538,
+              "inside": true,
+              "observedCiLow": 0.02434033296903417,
+              "observedCiHigh": 0.06289912866289403,
+              "overlapsBand": true
+            },
+            {
+              "bin": 5,
+              "n": 407,
+              "meanPredicted": 0.054034398034398065,
+              "observed": 0.05405405405405406,
+              "bandLow": 0.011878033620036803,
+              "bandHigh": 0.25185077924599536,
+              "inside": true,
+              "observedCiLow": 0.035964012652015424,
+              "observedCiHigh": 0.08048378620769109,
+              "overlapsBand": true
+            },
+            {
+              "bin": 6,
+              "n": 407,
+              "meanPredicted": 0.06797297297297299,
+              "observed": 0.10073710073710074,
+              "bandLow": 0.015092228124902983,
+              "bandHigh": 0.29441394958122463,
+              "inside": true,
+              "observedCiLow": 0.07512768044258951,
+              "observedCiHigh": 0.1338131863050816,
+              "overlapsBand": true
+            },
+            {
+              "bin": 7,
+              "n": 407,
+              "meanPredicted": 0.08643218673218665,
+              "observed": 0.1375921375921376,
+              "bandLow": 0.02214963742505663,
+              "bandHigh": 0.32906127440181976,
+              "inside": true,
+              "observedCiLow": 0.10749912562876739,
+              "observedCiHigh": 0.17446258418834942,
+              "overlapsBand": true
+            },
+            {
+              "bin": 8,
+              "n": 407,
+              "meanPredicted": 0.11721498771498765,
+              "observed": 0.16461916461916462,
+              "bandLow": 0.028599391011758905,
+              "bandHigh": 0.41036166956872955,
+              "inside": true,
+              "observedCiLow": 0.13175903954423074,
+              "observedCiHigh": 0.20375128852381294,
+              "overlapsBand": true
+            },
+            {
+              "bin": 9,
+              "n": 407,
+              "meanPredicted": 0.17737764127764147,
+              "observed": 0.19901719901719903,
+              "bandLow": 0.05069026499670524,
+              "bandHigh": 0.4915704896186784,
+              "inside": true,
+              "observedCiLow": 0.1631212524569776,
+              "observedCiHigh": 0.24054186247588216,
+              "overlapsBand": true
+            },
+            {
+              "bin": 10,
+              "n": 400,
+              "meanPredicted": 0.36452875,
+              "observed": 0.31,
+              "bandLow": 0.12576200729209724,
+              "bandHigh": 0.6994282865493936,
+              "inside": true,
+              "observedCiLow": 0.26666296102378073,
+              "observedCiHigh": 0.3569518424040979,
+              "overlapsBand": true
+            }
+          ]
+        },
+        "twentieths": {
+          "bins": 20,
+          "meanBinFilms": 203.15,
+          "coverage": 0.9,
+          "coverageAllowingObservedCi": 1,
+          "rows": [
+            {
+              "bin": 1,
+              "n": 204,
+              "meanPredicted": 0.009656372549019606,
+              "observed": 0,
+              "bandLow": 0.0009936405071742478,
+              "bandHigh": 0.10441984414202908,
+              "inside": false,
+              "observedCiLow": 0,
+              "observedCiHigh": 0.01848330651804066,
+              "overlapsBand": true
+            },
+            {
+              "bin": 2,
+              "n": 204,
+              "meanPredicted": 0.016454411764705867,
+              "observed": 0.004901960784313725,
+              "bandLow": 0.0018015598215515682,
+              "bandHigh": 0.15397072714157226,
+              "inside": true,
+              "observedCiLow": 0.000865818894013333,
+              "observedCiHigh": 0.027240200305223006,
+              "overlapsBand": true
+            },
+            {
+              "bin": 3,
+              "n": 204,
+              "meanPredicted": 0.021358333333333316,
+              "observed": 0,
+              "bandLow": 0.002758109725494889,
+              "bandHigh": 0.17487734884382153,
+              "inside": false,
+              "observedCiLow": 0,
+              "observedCiHigh": 0.01848330651804066,
+              "overlapsBand": true
+            },
+            {
+              "bin": 4,
+              "n": 204,
+              "meanPredicted": 0.0256799019607843,
+              "observed": 0.00980392156862745,
+              "bandLow": 0.0035398106729718727,
+              "bandHigh": 0.19515735728957295,
+              "inside": true,
+              "observedCiLow": 0.00269266281647228,
+              "observedCiHigh": 0.035036069063959736,
+              "overlapsBand": true
+            },
+            {
+              "bin": 5,
+              "n": 204,
+              "meanPredicted": 0.030554901960784288,
+              "observed": 0.029411764705882353,
+              "bandLow": 0.004796708847446804,
+              "bandHigh": 0.202496611402083,
+              "inside": true,
+              "observedCiLow": 0.01354776147009199,
+              "observedCiHigh": 0.06267182113512274,
+              "overlapsBand": true
+            },
+            {
+              "bin": 6,
+              "n": 204,
+              "meanPredicted": 0.03567647058823529,
+              "observed": 0.029411764705882353,
+              "bandLow": 0.006253084738264583,
+              "bandHigh": 0.21555072944192197,
+              "inside": true,
+              "observedCiLow": 0.01354776147009199,
+              "observedCiHigh": 0.06267182113512274,
+              "overlapsBand": true
+            },
+            {
+              "bin": 7,
+              "n": 204,
+              "meanPredicted": 0.04060980392156859,
+              "observed": 0.029411764705882353,
+              "bandLow": 0.007943002762100606,
+              "bandHigh": 0.22205199405271173,
+              "inside": true,
+              "observedCiLow": 0.01354776147009199,
+              "observedCiHigh": 0.06267182113512274,
+              "overlapsBand": true
+            },
+            {
+              "bin": 8,
+              "n": 204,
+              "meanPredicted": 0.045642156862745115,
+              "observed": 0.049019607843137254,
+              "bandLow": 0.009202188260281314,
+              "bandHigh": 0.2358016656626396,
+              "inside": true,
+              "observedCiLow": 0.026841074556920915,
+              "observedCiHigh": 0.08786935877307653,
+              "overlapsBand": true
+            },
+            {
+              "bin": 9,
+              "n": 204,
+              "meanPredicted": 0.05120441176470589,
+              "observed": 0.05392156862745098,
+              "bandLow": 0.010828665680507872,
+              "bandHigh": 0.2500698697114477,
+              "inside": true,
+              "observedCiLow": 0.030372106395149694,
+              "observedCiHigh": 0.09396103961604345,
+              "overlapsBand": true
+            },
+            {
+              "bin": 10,
+              "n": 204,
+              "meanPredicted": 0.057128431372549034,
+              "observed": 0.058823529411764705,
+              "bandLow": 0.012969456305586723,
+              "bandHigh": 0.2551449153487397,
+              "inside": true,
+              "observedCiLow": 0.03396593932795771,
+              "observedCiHigh": 0.09998991936443108,
+              "overlapsBand": true
+            },
+            {
+              "bin": 11,
+              "n": 204,
+              "meanPredicted": 0.06390392156862748,
+              "observed": 0.10294117647058823,
+              "bandLow": 0.014294128140236747,
+              "bandHigh": 0.28322102107113234,
+              "inside": true,
+              "observedCiLow": 0.0683195815722035,
+              "observedCiHigh": 0.1522406912509464,
+              "overlapsBand": true
+            },
+            {
+              "bin": 12,
+              "n": 204,
+              "meanPredicted": 0.07250245098039212,
+              "observed": 0.10294117647058823,
+              "bandLow": 0.015926672488231947,
+              "bandHigh": 0.3086532474163884,
+              "inside": true,
+              "observedCiLow": 0.0683195815722035,
+              "observedCiHigh": 0.1522406912509464,
+              "overlapsBand": true
+            },
+            {
+              "bin": 13,
+              "n": 204,
+              "meanPredicted": 0.08145784313725485,
+              "observed": 0.16666666666666666,
+              "bandLow": 0.0215586374836266,
+              "bandHigh": 0.31231294869622056,
+              "inside": true,
+              "observedCiLow": 0.12178773469686584,
+              "observedCiHigh": 0.2238678029818279,
+              "overlapsBand": true
+            },
+            {
+              "bin": 14,
+              "n": 204,
+              "meanPredicted": 0.09212254901960786,
+              "observed": 0.10294117647058823,
+              "bandLow": 0.02297365304776634,
+              "bandHigh": 0.34603185683904664,
+              "inside": true,
+              "observedCiLow": 0.0683195815722035,
+              "observedCiHigh": 0.1522406912509464,
+              "overlapsBand": true
+            },
+            {
+              "bin": 15,
+              "n": 204,
+              "meanPredicted": 0.10782009803921569,
+              "observed": 0.15196078431372548,
+              "bandLow": 0.026051690144719662,
+              "bandHigh": 0.3925444095296056,
+              "inside": true,
+              "observedCiLow": 0.10916665273100525,
+              "observedCiHigh": 0.20762074690410146,
+              "overlapsBand": true
+            },
+            {
+              "bin": 16,
+              "n": 204,
+              "meanPredicted": 0.12808284313725485,
+              "observed": 0.17647058823529413,
+              "bandLow": 0.03134100527483991,
+              "bandHigh": 0.4326655626972623,
+              "inside": true,
+              "observedCiLow": 0.13027851207122065,
+              "observedCiHigh": 0.2346224509698645,
+              "overlapsBand": true
+            },
+            {
+              "bin": 17,
+              "n": 204,
+              "meanPredicted": 0.15737549019607838,
+              "observed": 0.22058823529411764,
+              "bandLow": 0.043477003111918044,
+              "bandHigh": 0.4641595314436099,
+              "inside": true,
+              "observedCiLow": 0.16914448070659757,
+              "observedCiHigh": 0.28236089646524865,
+              "overlapsBand": true
+            },
+            {
+              "bin": 18,
+              "n": 204,
+              "meanPredicted": 0.2012313725490195,
+              "observed": 0.18137254901960784,
+              "bandLow": 0.05967479853739262,
+              "bandHigh": 0.5211292386014814,
+              "inside": true,
+              "observedCiLow": 0.1345454147948475,
+              "observedCiHigh": 0.2399782609274333,
+              "overlapsBand": true
+            },
+            {
+              "bin": 19,
+              "n": 204,
+              "meanPredicted": 0.2748833333333333,
+              "observed": 0.30392156862745096,
+              "bandLow": 0.08541461308543251,
+              "bandHigh": 0.6198364422032409,
+              "inside": true,
+              "observedCiLow": 0.24490918991026409,
+              "observedCiHigh": 0.37018230284190856,
+              "overlapsBand": true
+            },
+            {
+              "bin": 20,
+              "n": 187,
+              "meanPredicted": 0.4687679144385027,
+              "observed": 0.32085561497326204,
+              "bandLow": 0.17244354879514523,
+              "bandHigh": 0.7930146243918674,
+              "inside": true,
+              "observedCiLow": 0.25813354830392365,
+              "observedCiHigh": 0.3907899568438009,
+              "overlapsBand": true
+            }
+          ]
+        },
+        "v1Deciles": {
+          "bins": 10,
+          "meanBinFilms": 406.3,
+          "coverage": 1,
+          "coverageAllowingObservedCi": 1,
+          "rows": [
+            {
+              "bin": 1,
+              "n": 407,
+              "meanPredicted": 0.01112014742014742,
+              "observed": 0.004914004914004914,
+              "bandLow": 0.0005987541945873596,
+              "bandHigh": 0.21987674813327351,
+              "inside": true,
+              "observedCiLow": 0.0013486051545460005,
+              "observedCiHigh": 0.017738069612566187,
+              "overlapsBand": true
+            },
+            {
+              "bin": 2,
+              "n": 407,
+              "meanPredicted": 0.021111793611793606,
+              "observed": 0.0171990171990172,
+              "bandLow": 0.0014688051527712714,
+              "bandHigh": 0.29466370573666684,
+              "inside": true,
+              "observedCiLow": 0.00835552580882296,
+              "observedCiHigh": 0.03507142998143781,
+              "overlapsBand": true
+            },
+            {
+              "bin": 3,
+              "n": 407,
+              "meanPredicted": 0.030958968058968042,
+              "observed": 0.0171990171990172,
+              "bandLow": 0.0032580759564095826,
+              "bandHigh": 0.31208900166793296,
+              "inside": true,
+              "observedCiLow": 0.00835552580882296,
+              "observedCiHigh": 0.03507142998143781,
+              "overlapsBand": true
+            },
+            {
+              "bin": 4,
+              "n": 407,
+              "meanPredicted": 0.04256609336609341,
+              "observed": 0.04914004914004914,
+              "bandLow": 0.006252719580623535,
+              "bandHigh": 0.31698380570665674,
+              "inside": true,
+              "observedCiLow": 0.03203259780726759,
+              "observedCiHigh": 0.07467908864317947,
+              "overlapsBand": true
+            },
+            {
+              "bin": 5,
+              "n": 407,
+              "meanPredicted": 0.055785257985257984,
+              "observed": 0.06142506142506143,
+              "bandLow": 0.008710611090495523,
+              "bandHigh": 0.3534773150516397,
+              "inside": true,
+              "observedCiLow": 0.041948528354596434,
+              "observedCiHigh": 0.0891034391189992,
+              "overlapsBand": true
+            },
+            {
+              "bin": 6,
+              "n": 407,
+              "meanPredicted": 0.07208918918918922,
+              "observed": 0.09336609336609336,
+              "bandLow": 0.011435719889007727,
+              "bandHigh": 0.41822351516810863,
+              "inside": true,
+              "observedCiLow": 0.06877870926218302,
+              "observedCiHigh": 0.12555798887159894,
+              "overlapsBand": true
+            },
+            {
+              "bin": 7,
+              "n": 407,
+              "meanPredicted": 0.09671719901719905,
+              "observed": 0.12039312039312039,
+              "bandLow": 0.019322419645605667,
+              "bandHigh": 0.4447121350536691,
+              "inside": true,
+              "observedCiLow": 0.09227546949431115,
+              "observedCiHigh": 0.15560984689039767,
+              "overlapsBand": true
+            },
+            {
+              "bin": 8,
+              "n": 407,
+              "meanPredicted": 0.13751449631449625,
+              "observed": 0.1597051597051597,
+              "bandLow": 0.027160484771125547,
+              "bandHigh": 0.5322539170907731,
+              "inside": true,
+              "observedCiLow": 0.12732076342114082,
+              "observedCiHigh": 0.1984534522376434,
+              "overlapsBand": true
+            },
+            {
+              "bin": 9,
+              "n": 407,
+              "meanPredicted": 0.2251658476658474,
+              "observed": 0.20884520884520885,
+              "bandLow": 0.054367853799563576,
+              "bandHigh": 0.6284261911239698,
+              "inside": true,
+              "observedCiLow": 0.17216722811713697,
+              "observedCiHigh": 0.25096811163424165,
+              "overlapsBand": true
+            },
+            {
+              "bin": 10,
+              "n": 400,
+              "meanPredicted": 0.4811827499999998,
+              "observed": 0.31,
+              "bandLow": 0.16088902384921552,
+              "bandHigh": 0.82355434363788,
+              "inside": true,
+              "observedCiLow": 0.26666296102378073,
+              "observedCiHigh": 0.3569518424040979,
+              "overlapsBand": true
+            }
+          ]
+        }
+      },
+      "byRosterSize": [
+        {
+          "rolesFilled": 3,
+          "n": 43,
+          "meanWidth": 15.07953488372093,
+          "meanPredicted": 0.08197209302325581,
+          "observedRate": 0.06976744186046512,
+          "bandLow": 0.03571395348837209,
+          "bandHigh": 0.18651162790697673,
+          "inside": true,
+          "observedCiLow": 0.024011153791962503,
+          "observedCiHigh": 0.1860926855303493,
+          "localNeighbourhoodCoverage": 0.5581395348837209
+        },
+        {
+          "rolesFilled": 4,
+          "n": 98,
+          "meanWidth": 19.423367346938782,
+          "meanPredicted": 0.10106938775510212,
+          "observedRate": 0.14285714285714285,
+          "bandLow": 0.04101836734693877,
+          "bandHigh": 0.23526122448979594,
+          "inside": true,
+          "observedCiLow": 0.0870439104644005,
+          "observedCiHigh": 0.22561417817521243,
+          "localNeighbourhoodCoverage": 0.8571428571428571
+        },
+        {
+          "rolesFilled": 5,
+          "n": 180,
+          "meanWidth": 19.540111111111113,
+          "meanPredicted": 0.09416555555555552,
+          "observedRate": 0.16111111111111112,
+          "bandLow": 0.03664777777777781,
+          "bandHigh": 0.23205111111111115,
+          "inside": true,
+          "observedCiLow": 0.11457950211011259,
+          "observedCiHigh": 0.22180573387564909,
+          "localNeighbourhoodCoverage": 0.7722222222222223
+        },
+        {
+          "rolesFilled": 6,
+          "n": 285,
+          "meanWidth": 24.402385964912277,
+          "meanPredicted": 0.11939263157894743,
+          "observedRate": 0.15087719298245614,
+          "bandLow": 0.044991929824561405,
+          "bandHigh": 0.28901859649122796,
+          "inside": true,
+          "observedCiLow": 0.11398175697401795,
+          "observedCiHigh": 0.19705931190248738,
+          "localNeighbourhoodCoverage": 0.8315789473684211
+        },
+        {
+          "rolesFilled": 7,
+          "n": 411,
+          "meanWidth": 25.24766423357665,
+          "meanPredicted": 0.09899172749391723,
+          "observedRate": 0.1386861313868613,
+          "bandLow": 0.032247445255474474,
+          "bandHigh": 0.2847253041362533,
+          "inside": true,
+          "observedCiLow": 0.10860493820323157,
+          "observedCiHigh": 0.17545914794434864,
+          "localNeighbourhoodCoverage": 0.9245742092457421
+        },
+        {
+          "rolesFilled": 8,
+          "n": 673,
+          "meanWidth": 27.092377414561668,
+          "meanPredicted": 0.09684606240713227,
+          "observedRate": 0.09955423476968796,
+          "bandLow": 0.028603566121842512,
+          "bandHigh": 0.2995273402674591,
+          "inside": true,
+          "observedCiLow": 0.07915638218478767,
+          "observedCiHigh": 0.12449776673277291,
+          "localNeighbourhoodCoverage": 0.9450222882615156
+        },
+        {
+          "rolesFilled": 9,
+          "n": 1020,
+          "meanWidth": 32.140882352941205,
+          "meanPredicted": 0.10689686274509791,
+          "observedRate": 0.10882352941176471,
+          "bandLow": 0.027740098039215663,
+          "bandHigh": 0.3491491176470593,
+          "inside": true,
+          "observedCiLow": 0.09115908811005402,
+          "observedCiHigh": 0.12942347075452038,
+          "localNeighbourhoodCoverage": 0.9794117647058823
+        },
+        {
+          "rolesFilled": 10,
+          "n": 1339,
+          "meanWidth": 33.8273935772965,
+          "meanPredicted": 0.08660694548170281,
+          "observedRate": 0.07244212098581031,
+          "bandLow": 0.017808737864077683,
+          "bandHigh": 0.3560803584764747,
+          "inside": true,
+          "observedCiLow": 0.05974675129748485,
+          "observedCiHigh": 0.08758380503916721,
+          "localNeighbourhoodCoverage": 0.9887976101568334
+        }
+      ],
+      "horizonDrift": {
+        "method": "Rolling origin inside 1965-2009: for each origin year the two Platt constants are fitted on the 8 years ending there, then the level offset that would have been needed is measured at each later training year. The holdout plays no part.",
+        "windowYears": 8,
+        "fittedThrough": 2009,
+        "horizons": 37,
+        "observations": 703,
+        "rows": [
+          {
+            "horizon": 1,
+            "observations": 37,
+            "meanOffset": -0.09643477706834742,
+            "sdOffset": 0.32040965732002424,
+            "rmsOffset": 0.3304351020465037
+          },
+          {
+            "horizon": 2,
+            "observations": 36,
+            "meanOffset": -0.1262534194743691,
+            "sdOffset": 0.3228805059723038,
+            "rmsOffset": 0.34248483637298693
+          },
+          {
+            "horizon": 3,
+            "observations": 35,
+            "meanOffset": -0.14352379229615986,
+            "sdOffset": 0.33324597732139943,
+            "rmsOffset": 0.3584397032798807
+          },
+          {
+            "horizon": 4,
+            "observations": 34,
+            "meanOffset": -0.16712793000796985,
+            "sdOffset": 0.34156815044585576,
+            "rmsOffset": 0.3757247809933314
+          },
+          {
+            "horizon": 5,
+            "observations": 33,
+            "meanOffset": -0.18263361257322436,
+            "sdOffset": 0.35905050197948624,
+            "rmsOffset": 0.39795190122281354
+          },
+          {
+            "horizon": 6,
+            "observations": 32,
+            "meanOffset": -0.19737639984518182,
+            "sdOffset": 0.3720996203877888,
+            "rmsOffset": 0.41603936619559645
+          },
+          {
+            "horizon": 7,
+            "observations": 31,
+            "meanOffset": -0.19779978170801538,
+            "sdOffset": 0.37395311272237225,
+            "rmsOffset": 0.41767773031363475
+          },
+          {
+            "horizon": 8,
+            "observations": 30,
+            "meanOffset": -0.23142236038020947,
+            "sdOffset": 0.36127647622950143,
+            "rmsOffset": 0.42394140092493077
+          },
+          {
+            "horizon": 9,
+            "observations": 29,
+            "meanOffset": -0.2312269917563586,
+            "sdOffset": 0.3456473389337798,
+            "rmsOffset": 0.4108750146111744
+          },
+          {
+            "horizon": 10,
+            "observations": 28,
+            "meanOffset": -0.23038588073933128,
+            "sdOffset": 0.35101944096602095,
+            "rmsOffset": 0.4145983343424817
+          },
+          {
+            "horizon": 11,
+            "observations": 27,
+            "meanOffset": -0.2306688554699263,
+            "sdOffset": 0.36269993324604083,
+            "rmsOffset": 0.4241309871418787
+          },
+          {
+            "horizon": 12,
+            "observations": 26,
+            "meanOffset": -0.24288017356751754,
+            "sdOffset": 0.36852585622786704,
+            "rmsOffset": 0.43540621679552294
+          },
+          {
+            "horizon": 13,
+            "observations": 25,
+            "meanOffset": -0.275181515819861,
+            "sdOffset": 0.34735409160861075,
+            "rmsOffset": 0.4376682956393687
+          },
+          {
+            "horizon": 14,
+            "observations": 24,
+            "meanOffset": -0.30830469653465126,
+            "sdOffset": 0.32510034664104254,
+            "rmsOffset": 0.4431007351423536
+          },
+          {
+            "horizon": 15,
+            "observations": 23,
+            "meanOffset": -0.3202431081515634,
+            "sdOffset": 0.3267075496858081,
+            "rmsOffset": 0.45238556169079
+          },
+          {
+            "horizon": 16,
+            "observations": 22,
+            "meanOffset": -0.335525866060024,
+            "sdOffset": 0.33145799694129896,
+            "rmsOffset": 0.46631338603797057
+          },
+          {
+            "horizon": 17,
+            "observations": 21,
+            "meanOffset": -0.36067231016217266,
+            "sdOffset": 0.3288986473478806,
+            "rmsOffset": 0.48281225899817803
+          },
+          {
+            "horizon": 18,
+            "observations": 20,
+            "meanOffset": -0.39765570811052436,
+            "sdOffset": 0.2728335004880857,
+            "rmsOffset": 0.47837879889480434
+          },
+          {
+            "horizon": 19,
+            "observations": 19,
+            "meanOffset": -0.39650135323228475,
+            "sdOffset": 0.27223483031896856,
+            "rmsOffset": 0.47689045361779747
+          },
+          {
+            "horizon": 20,
+            "observations": 18,
+            "meanOffset": -0.40808899409435295,
+            "sdOffset": 0.24674576112514177,
+            "rmsOffset": 0.473326190590577
+          },
+          {
+            "horizon": 21,
+            "observations": 17,
+            "meanOffset": -0.4176305192219498,
+            "sdOffset": 0.24327974955886475,
+            "rmsOffset": 0.47970700890549145
+          },
+          {
+            "horizon": 22,
+            "observations": 16,
+            "meanOffset": -0.44723988181990865,
+            "sdOffset": 0.19783535726843535,
+            "rmsOffset": 0.4865348535194778
+          },
+          {
+            "horizon": 23,
+            "observations": 15,
+            "meanOffset": -0.4796977745562793,
+            "sdOffset": 0.18853113046106268,
+            "rmsOffset": 0.5131124076882615
+          },
+          {
+            "horizon": 24,
+            "observations": 14,
+            "meanOffset": -0.5151824818368509,
+            "sdOffset": 0.14562795898088163,
+            "rmsOffset": 0.5339528728510374
+          },
+          {
+            "horizon": 25,
+            "observations": 13,
+            "meanOffset": -0.5170816388809162,
+            "sdOffset": 0.17740741224463444,
+            "rmsOffset": 0.544449980432837
+          },
+          {
+            "horizon": 26,
+            "observations": 12,
+            "meanOffset": -0.5367747104300008,
+            "sdOffset": 0.1916564434427097,
+            "rmsOffset": 0.5672726558227775
+          },
+          {
+            "horizon": 27,
+            "observations": 11,
+            "meanOffset": -0.5523688311690275,
+            "sdOffset": 0.18805902250100937,
+            "rmsOffset": 0.5807429834865745
+          },
+          {
+            "horizon": 28,
+            "observations": 10,
+            "meanOffset": -0.6096971547814897,
+            "sdOffset": 0.1695816447640105,
+            "rmsOffset": 0.6305654298844998
+          },
+          {
+            "horizon": 29,
+            "observations": 9,
+            "meanOffset": -0.6352698527672147,
+            "sdOffset": 0.16652000635469175,
+            "rmsOffset": 0.6543819282893201
+          },
+          {
+            "horizon": 30,
+            "observations": 8,
+            "meanOffset": -0.6710235901117912,
+            "sdOffset": 0.16697163815512406,
+            "rmsOffset": 0.6889609897818578
+          },
+          {
+            "horizon": 31,
+            "observations": 7,
+            "meanOffset": -0.69839885975555,
+            "sdOffset": 0.17694381850174096,
+            "rmsOffset": 0.7173544113706806
+          },
+          {
+            "horizon": 32,
+            "observations": 6,
+            "meanOffset": -0.7243651106280081,
+            "sdOffset": 0.18978954000763973,
+            "rmsOffset": 0.7447963064324273
+          },
+          {
+            "horizon": 33,
+            "observations": 5,
+            "meanOffset": -0.7504755984436902,
+            "sdOffset": 0.17478825716374227,
+            "rmsOffset": 0.7665861802389118
+          },
+          {
+            "horizon": 34,
+            "observations": 4,
+            "meanOffset": -0.6833602655756623,
+            "sdOffset": 0.10665890379415045,
+            "rmsOffset": 0.6895747558362089
+          },
+          {
+            "horizon": 35,
+            "observations": 3,
+            "meanOffset": -0.6795586297161306,
+            "sdOffset": 0.0983894026648057,
+            "rmsOffset": 0.6842905676144868
+          },
+          {
+            "horizon": 36,
+            "observations": 2,
+            "meanOffset": -0.6320602630495081,
+            "sdOffset": 0.014002505629860254,
+            "rmsOffset": 0.6321378102978579
+          },
+          {
+            "horizon": 37,
+            "observations": 1,
+            "meanOffset": -0.5675534226208636,
+            "sdOffset": 0,
+            "rmsOffset": 0.5675534226208636
+          }
+        ],
+        "fit": {
+          "base": 0.3266917979750356,
+          "perYear": 0.009542026450138604,
+          "form": "driftSd(h) = base + perYear * h, h = max(0, anchorYear - fittedThrough)"
+        },
+        "atHoldoutMeanHorizon": 0.41257003602628306,
+        "atServingHorizon": 0.4889062476273919,
+        "servingHorizon": 17
+      },
+      "commonMode": {
+        "method": "Per holdout year, the log-odds intercept shift that would have made that year calibrated. `sdOffset` is the quantity the band carries as tau; `rmsOffset` adds the level error the band does not carry. Measured on the holdout as a check — tau itself is fitted on the validation years and the holdout never sets it.",
+        "holdout": {
+          "years": 17,
+          "meanOffset": 0.053756595109229734,
+          "sdOffset": 0.2483947991119942,
+          "rmsOffset": 0.24690147301585083,
+          "rows": [
+            {
+              "year": 2010,
+              "n": 241,
+              "offset": 0.09964067468401383,
+              "predicted": 0.08394356846473033,
+              "observed": 0.0912863070539419
+            },
+            {
+              "year": 2011,
+              "n": 242,
+              "offset": -0.09606576829346136,
+              "predicted": 0.08512066115702485,
+              "observed": 0.07851239669421488
+            },
+            {
+              "year": 2012,
+              "n": 248,
+              "offset": 0.26162052162779825,
+              "predicted": 0.08474233870967737,
+              "observed": 0.10483870967741936
+            },
+            {
+              "year": 2013,
+              "n": 270,
+              "offset": 0.22565462254002688,
+              "predicted": 0.08651037037037035,
+              "observed": 0.1037037037037037
+            },
+            {
+              "year": 2014,
+              "n": 278,
+              "offset": 0.04591945892640658,
+              "predicted": 0.08316546762589923,
+              "observed": 0.08633093525179857
+            },
+            {
+              "year": 2015,
+              "n": 260,
+              "offset": 0.07993518203022743,
+              "predicted": 0.09384230769230775,
+              "observed": 0.1
+            },
+            {
+              "year": 2016,
+              "n": 280,
+              "offset": 0.3358731614478272,
+              "predicted": 0.08982249999999997,
+              "observed": 0.11785714285714285
+            },
+            {
+              "year": 2017,
+              "n": 280,
+              "offset": 0.20611749439221083,
+              "predicted": 0.09736678571428567,
+              "observed": 0.11428571428571428
+            },
+            {
+              "year": 2018,
+              "n": 286,
+              "offset": 0.2100367135023214,
+              "predicted": 0.11371713286713284,
+              "observed": 0.13286713286713286
+            },
+            {
+              "year": 2019,
+              "n": 253,
+              "offset": 0.12144003789021585,
+              "predicted": 0.10807944664031624,
+              "observed": 0.11857707509881422
+            },
+            {
+              "year": 2020,
+              "n": 180,
+              "offset": -0.1587188988788596,
+              "predicted": 0.10063277777777772,
+              "observed": 0.08888888888888889
+            },
+            {
+              "year": 2021,
+              "n": 222,
+              "offset": -0.2300602820620904,
+              "predicted": 0.1131031531531531,
+              "observed": 0.0945945945945946
+            },
+            {
+              "year": 2022,
+              "n": 231,
+              "offset": 0.0029703251270093425,
+              "predicted": 0.09934199134199136,
+              "observed": 0.09956709956709957
+            },
+            {
+              "year": 2023,
+              "n": 222,
+              "offset": 0.1847032537651636,
+              "predicted": 0.1103639639639639,
+              "observed": 0.12612612612612611
+            },
+            {
+              "year": 2024,
+              "n": 197,
+              "offset": -0.3641439593803826,
+              "predicted": 0.10758781725888324,
+              "observed": 0.08121827411167512
+            },
+            {
+              "year": 2025,
+              "n": 187,
+              "offset": -0.4693413091462202,
+              "predicted": 0.11397754010695181,
+              "observed": 0.08021390374331551
+            },
+            {
+              "year": 2026,
+              "n": 186,
+              "offset": 0.45828088868469874,
+              "predicted": 0.09784462365591398,
+              "observed": 0.13440860215053763
+            }
+          ]
+        },
+        "modelTau": 0.2569407795731555,
+        "validationTau": 0.2569407795731555,
+        "validationMeanOffset": 0.19051804923522941
+      },
+      "scaleSweep": [
+        {
+          "scale": 0.25,
+          "meanWidth": 6.332223437187615,
+          "localNeighbourhoodCoverage": 0.37069813176007865,
+          "binnedCoverage": 0.7,
+          "binnedCoverageFine": 0.6
+        },
+        {
+          "scale": 0.5,
+          "meanWidth": 13.145915739173597,
+          "localNeighbourhoodCoverage": 0.6302851524090463,
+          "binnedCoverage": 0.8,
+          "binnedCoverageFine": 0.85
+        },
+        {
+          "scale": 0.75,
+          "meanWidth": 20.821578685304946,
+          "localNeighbourhoodCoverage": 0.7738446411012783,
+          "binnedCoverage": 0.9,
+          "binnedCoverageFine": 0.9
+        },
+        {
+          "scale": 1,
+          "meanWidth": 29.508721567511177,
+          "localNeighbourhoodCoverage": 0.8495575221238938,
+          "binnedCoverage": 1,
+          "binnedCoverageFine": 0.9
+        },
+        {
+          "scale": 1.25,
+          "meanWidth": 39.00368321508733,
+          "localNeighbourhoodCoverage": 0.8908554572271387,
+          "binnedCoverage": 1,
+          "binnedCoverageFine": 0.9
+        },
+        {
+          "scale": 1.5,
+          "meanWidth": 48.75069494250111,
+          "localNeighbourhoodCoverage": 0.904621435594887,
+          "binnedCoverage": 1,
+          "binnedCoverageFine": 0.9
+        },
+        {
+          "scale": 2,
+          "meanWidth": 66.29088626659684,
+          "localNeighbourhoodCoverage": 0.9144542772861357,
+          "binnedCoverage": 1,
+          "binnedCoverageFine": 0.9
+        },
+        {
+          "scale": 3,
+          "meanWidth": 86.70596485785285,
+          "localNeighbourhoodCoverage": 0.9242871189773845,
+          "binnedCoverage": 1,
+          "binnedCoverageFine": 0.9
+        },
+        {
+          "scale": 5,
+          "meanWidth": 97.56344235859208,
+          "localNeighbourhoodCoverage": 0.9242871189773845,
+          "binnedCoverage": 1,
+          "binnedCoverageFine": 0.9
+        }
+      ]
+    },
+    "thinDirectorComparison": {
+      "n": 2681,
+      "hits": 322,
+      "fullAuc": 0.7540304213544533,
+      "directorOnlyAuc": 0.7394773287976009
+    },
+    "attribution": {
+      "note": "Holdout AUC when only the listed signals are allowed. Each row is refitted on the training period; the roster rows all use weight 1 per role.",
+      "eraOnlyAuc": 0.48803971618650677,
+      "eraPlusGenreAuc": 0.6790723344323665,
+      "directorOnlyAuc": 0.7619567042542086,
+      "fullRosterAuc": 0.7765434083392017,
+      "genreGain": 0.1910326182458597,
+      "directorGain": 0.08288436982184211,
+      "restOfRosterGain": 0.014587029499473436,
+      "restOfRosterGainCi": [
+        -0.0005371058885931257,
+        0.0294216737819748
+      ],
+      "restOfRosterGainCiLow": -0.0005371058885931257,
+      "restOfRosterGainCiHigh": 0.0294216737819748,
+      "restOfRosterMeasured": false,
+      "note2": "directorOnlyAuc here keeps only the director role, which answers #112. The D41-5 gate in backtest.ratingDeviationTerm.directorOnlyGate is a different comparison: it keeps every role's hit-rate effect and varies only which roles carry the rating term.",
+      "directorShareOfRosterGain": 0.8503483802903892,
+      "perRole": [
+        {
+          "role": "actor",
+          "soloAuc": 0.7106336340597018,
+          "marginalAuc": 0.03156129962733534,
+          "ciLow": 0.008378431264637776,
+          "ciHigh": 0.05464170759425435,
+          "significant": true,
+          "dropAuc": 0.774630622023271,
+          "dropDelta": 0.0019131117304109768,
+          "coverage": 7599,
+          "ratingDevWeight": 1.9408736706727256,
+          "ratingDevCoef": 1.9408736706727256,
+          "ratingDevSe": 0.9570293026741487,
+          "ratingDevZ": 2.0280190640448534
+        },
+        {
+          "role": "director",
+          "soloAuc": 0.7619567042542086,
+          "marginalAuc": 0.08288436982184211,
+          "ciLow": 0.05992839374905656,
+          "ciHigh": 0.10537260110567115,
+          "significant": true,
+          "dropAuc": 0.7612713813584362,
+          "dropDelta": 0.015272352395245825,
+          "coverage": 5961,
+          "ratingDevWeight": 2.1282309255389684,
+          "ratingDevCoef": 2.1282309255389684,
+          "ratingDevSe": 0.8677732019730233,
+          "ratingDevZ": 2.452519760578098
+        },
+        {
+          "role": "writer",
+          "soloAuc": 0.6994641074336382,
+          "marginalAuc": 0.020391773001271707,
+          "ciLow": 0.007864903542504464,
+          "ciHigh": 0.032635387346522715,
+          "significant": true,
+          "dropAuc": 0.7754949228832765,
+          "dropDelta": 0.0010488108704055366,
+          "coverage": 5315,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": -0.5899407356644341,
+          "ratingDevSe": 1.3551752311574414,
+          "ratingDevZ": -0.435324319763852
+        },
+        {
+          "role": "producer",
+          "soloAuc": 0.715997440940526,
+          "marginalAuc": 0.0369251065081595,
+          "ciLow": 0.020481289219169696,
+          "ciHigh": 0.05360611007184812,
+          "significant": true,
+          "dropAuc": 0.7747549303547929,
+          "dropDelta": 0.001788803398889094,
+          "coverage": 5158,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": 1.8034825173706526,
+          "ratingDevSe": 0.9780851098021508,
+          "ratingDevZ": 1.8438911903438189
+        },
+        {
+          "role": "editor",
+          "soloAuc": 0.7297995707132174,
+          "marginalAuc": 0.05072723628085096,
+          "ciLow": 0.03338555830100909,
+          "ciHigh": 0.06800180898959829,
+          "significant": true,
+          "dropAuc": 0.7737588366302159,
+          "dropDelta": 0.002784897123466079,
+          "coverage": 5231,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": -0.9407203055802236,
+          "ratingDevSe": 0.9452869506358,
+          "ratingDevZ": -0.9951690382983654
+        },
+        {
+          "role": "cinematographer",
+          "soloAuc": 0.7206908939916772,
+          "marginalAuc": 0.04161855955931071,
+          "ciLow": 0.026939054893922232,
+          "ciHigh": 0.05585066392902882,
+          "significant": true,
+          "dropAuc": 0.7746709734188436,
+          "dropDelta": 0.001872760334838408,
+          "coverage": 5164,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": -0.26388136987365707,
+          "ratingDevSe": 0.8722602846118432,
+          "ratingDevZ": -0.3025259484227057
+        },
+        {
+          "role": "composer",
+          "soloAuc": 0.7102978063159046,
+          "marginalAuc": 0.03122547188353808,
+          "ciLow": 0.014382301616344129,
+          "ciHigh": 0.0477903170756262,
+          "significant": true,
+          "dropAuc": 0.776079041875637,
+          "dropDelta": 0.00046469187804498713,
+          "coverage": 4741,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": 0.2616560075728,
+          "ratingDevSe": 0.8839460972764097,
+          "ratingDevZ": 0.29600900821781695
+        },
+        {
+          "role": "production_designer",
+          "soloAuc": 0.7040348792256698,
+          "marginalAuc": 0.024962544793303287,
+          "ciLow": 0.008678467675704238,
+          "ciHigh": 0.039964233053632614,
+          "significant": true,
+          "dropAuc": 0.7763465325785452,
+          "dropDelta": 0.00019720117513677415,
+          "coverage": 4050,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": -0.579469469499091,
+          "ratingDevSe": 1.048140398035743,
+          "ratingDevZ": -0.552854818481417
+        },
+        {
+          "role": "costume_designer",
+          "soloAuc": 0.6901224339441147,
+          "marginalAuc": 0.01105009951174818,
+          "ciLow": -0.007441639285380108,
+          "ciHigh": 0.02869497397954246,
+          "significant": false,
+          "dropAuc": 0.7795391740459824,
+          "dropDelta": -0.0029954402923003665,
+          "coverage": 3803,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": -0.09745255379320807,
+          "ratingDevSe": 1.0329441002628996,
+          "ratingDevZ": -0.09434446042956723
+        },
+        {
+          "role": "casting_director",
+          "soloAuc": 0.6921904429672073,
+          "marginalAuc": 0.013118108534840855,
+          "ciLow": 0.0009997495834909165,
+          "ciHigh": 0.025032445641890666,
+          "significant": true,
+          "dropAuc": 0.7767441890736231,
+          "dropDelta": -0.00020045531994106192,
+          "coverage": 3059,
+          "ratingDevWeight": 0,
+          "ratingDevCoef": -0.7961364338564791,
+          "ratingDevSe": 1.025650165538203,
+          "ratingDevZ": -0.776226105748944
+        }
+      ]
+    },
+    "collinearity": {
+      "meanPairwiseEffectCorrelation": 0.2732162049614333,
+      "strongestPairs": [
+        {
+          "pair": "director:hit~director:rating",
+          "r": 0.7184940694608558,
+          "n": 4581
+        },
+        {
+          "pair": "actor:hit~actor:rating",
+          "r": 0.6754591033675824,
+          "n": 4444
+        },
+        {
+          "pair": "director:hit~editor:hit",
+          "r": 0.5519805758427396,
+          "n": 3626
+        },
+        {
+          "pair": "director:hit~cinematographer:hit",
+          "r": 0.41838086211912057,
+          "n": 3567
+        },
+        {
+          "pair": "director:hit~writer:hit",
+          "r": 0.4175940473252504,
+          "n": 2117
+        },
+        {
+          "pair": "director:rating~actor:rating",
+          "r": 0.41362992796280396,
+          "n": 3967
+        },
+        {
+          "pair": "director:hit~producer:hit",
+          "r": 0.40984363842264077,
+          "n": 2989
+        },
+        {
+          "pair": "director:rating~editor:hit",
+          "r": 0.4045503692640811,
+          "n": 3626
+        }
+      ],
+      "sharedSignalShare": 0.6232437802058993,
+      "completeRostersMeasured": 422
+    },
+    "roleShrinkageFit": {
+      "actor": {
+        "k": 8,
+        "auc": 0.6720089882217919,
+        "observations": 13590
+      },
+      "director": {
+        "k": 5,
+        "auc": 0.7139644756220264,
+        "observations": 5260
+      },
+      "writer": {
+        "k": 5,
+        "auc": 0.702633693254383,
+        "observations": 5460
+      },
+      "producer": {
+        "k": 8,
+        "auc": 0.6691857287725967,
+        "observations": 6049
+      },
+      "editor": {
+        "k": 8,
+        "auc": 0.676265631292531,
+        "observations": 4850
+      },
+      "cinematographer": {
+        "k": 12,
+        "auc": 0.650607281934448,
+        "observations": 4092
+      },
+      "composer": {
+        "k": 8,
+        "auc": 0.6599502228826152,
+        "observations": 3765
+      },
+      "production_designer": {
+        "k": 12,
+        "auc": 0.6672645682579458,
+        "observations": 2892
+      },
+      "costume_designer": {
+        "k": 5,
+        "auc": 0.6735509777026023,
+        "observations": 2779
+      },
+      "casting_director": {
+        "k": 18,
+        "auc": 0.6306457893461631,
+        "observations": 3686
+      }
+    },
+    "drift": {
+      "meanOffset": 0.19051804923522941,
+      "sdOffset": 0.2569407795731555,
+      "years": 20
+    },
+    "ratingDeviationTerm": {
+      "form": "Z = logit(genre base rate) + (1 - sharedCreditShare) * sum_r (roleWeight_r * effect_r + ratingDevWeight_r * ratingDev_r)",
+      "fittedOn": {
+        "from": 1990,
+        "to": 2009,
+        "films": 3275,
+        "hits": 335
+      },
+      "fitConverged": true,
+      "fitPasses": 1,
+      "fitForm": "Penalty-free IRLS logistic regression of the outcome on the ten per-role pooled rating deviations, with the v1 score carried as a FREE-SLOPE covariate and a free intercept. Coefficients are divided by that slope to put them in engine units. A slope pinned to 1 is the wrong specification here and does not describe this run: see #224 and the correction note in docs/analytics/team-predictor-methodology.md section 2.",
+      "fitV1ScoreSlope": 0.37660616416554316,
+      "fitV1ScoreSlopeNote": "The slope of the v1 score in the FINAL pass (the survivors-only refit). The ten-role pass has its own, under tenRolePass.",
+      "ratingDevSd": 1.2592026579928037,
+      "weights": {
+        "director": 2.1282309255389684,
+        "actor": 1.9408736706727256,
+        "writer": 0,
+        "cinematographer": 0,
+        "editor": 0,
+        "composer": 0,
+        "producer": 0,
+        "production_designer": 0,
+        "costume_designer": 0,
+        "casting_director": 0
+      },
+      "perRoleFitNote": "One row per role. `pass` says which fit the row came from: \"ten-role\" for a role zeroed by rule 2, \"survivors\" for one that was refitted without the zeroed roles. The selection decision does not depend on the pass; `tenRolePass` holds the first pass in full so that can be checked.",
+      "perRoleFit": {
+        "actor": {
+          "coef": 1.9408736706727256,
+          "se": 0.9570293026741487,
+          "z": 2.0280190640448534,
+          "weight": 1.9408736706727256,
+          "measured": true,
+          "pass": "survivors"
+        },
+        "director": {
+          "coef": 2.1282309255389684,
+          "se": 0.8677732019730233,
+          "z": 2.452519760578098,
+          "weight": 2.1282309255389684,
+          "measured": true,
+          "pass": "survivors"
+        },
+        "writer": {
+          "coef": -0.5899407356644341,
+          "se": 1.3551752311574414,
+          "z": -0.435324319763852,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        },
+        "producer": {
+          "coef": 1.8034825173706526,
+          "se": 0.9780851098021508,
+          "z": 1.8438911903438189,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        },
+        "editor": {
+          "coef": -0.9407203055802236,
+          "se": 0.9452869506358,
+          "z": -0.9951690382983654,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        },
+        "cinematographer": {
+          "coef": -0.26388136987365707,
+          "se": 0.8722602846118432,
+          "z": -0.3025259484227057,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        },
+        "composer": {
+          "coef": 0.2616560075728,
+          "se": 0.8839460972764097,
+          "z": 0.29600900821781695,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        },
+        "production_designer": {
+          "coef": -0.579469469499091,
+          "se": 1.048140398035743,
+          "z": -0.552854818481417,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        },
+        "costume_designer": {
+          "coef": -0.09745255379320807,
+          "se": 1.0329441002628996,
+          "z": -0.09434446042956723,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        },
+        "casting_director": {
+          "coef": -0.7961364338564791,
+          "se": 1.025650165538203,
+          "z": -0.776226105748944,
+          "weight": 0,
+          "measured": false,
+          "pass": "ten-role"
+        }
+      },
+      "tenRolePass": {
+        "note": "The first pass, before rule 2 zeroed anything: all ten rating deviations in one fit. Published because `perRoleFit` mixes this pass with the survivors-only refit (#224 ask 3).",
+        "v1ScoreSlope": 0.38336116356107597,
+        "converged": true,
+        "perRole": {
+          "actor": {
+            "coef": 1.94789962333154,
+            "se": 0.9507080762005952,
+            "z": 2.048893526934278
+          },
+          "director": {
+            "coef": 2.2902295109358684,
+            "se": 0.9152544916605513,
+            "z": 2.5022871035362986
+          },
+          "writer": {
+            "coef": -0.5899407356644341,
+            "se": 1.3551752311574414,
+            "z": -0.435324319763852
+          },
+          "producer": {
+            "coef": 1.8034825173706526,
+            "se": 0.9780851098021508,
+            "z": 1.8438911903438189
+          },
+          "editor": {
+            "coef": -0.9407203055802236,
+            "se": 0.9452869506358,
+            "z": -0.9951690382983654
+          },
+          "cinematographer": {
+            "coef": -0.26388136987365707,
+            "se": 0.8722602846118432,
+            "z": -0.3025259484227057
+          },
+          "composer": {
+            "coef": 0.2616560075728,
+            "se": 0.8839460972764097,
+            "z": 0.29600900821781695
+          },
+          "production_designer": {
+            "coef": -0.579469469499091,
+            "se": 1.048140398035743,
+            "z": -0.552854818481417
+          },
+          "costume_designer": {
+            "coef": -0.09745255379320807,
+            "se": 1.0329441002628996,
+            "z": -0.09434446042956723
+          },
+          "casting_director": {
+            "coef": -0.7961364338564791,
+            "se": 1.025650165538203,
+            "z": -0.776226105748944
+          }
+        }
+      },
+      "holdout": {
+        "v1Auc": 0.7723758250884151,
+        "shippedAuc": 0.7765434083392017,
+        "gainOverV1": 0.004167583250786588,
+        "gainOverV1Ci": [
+          -0.0010734144445277982,
+          0.009191040477700363
+        ],
+        "filmsPaired": 4063,
+        "hitsPaired": 422
+      },
+      "directorOnlyGate": {
+        "rule": "D41-5, declared in docs/analytics/team-predictor-methodology.md before the holdout was scored: ship the per-role version unless the paired holdout difference against the director-only version has a 95% CI upper bound below zero.",
+        "perRoleAuc": 0.776543733753682,
+        "directorOnlyAuc": 0.777687240237891,
+        "diff": -0.0011435064842090226,
+        "ci": [
+          -0.004706121931189244,
+          0.0022084289994941386
+        ],
+        "fired": false,
+        "shipped": "per-role",
+        "nonDirectorRolesWithWeight": [
+          "actor"
+        ],
+        "variantsIdentical": false
+      },
+      "leakagePlacebo": {
+        "note": "Rating-deviation features rebuilt from year + 1, so the film being predicted enters its own roster records. A leak must show up as a large AUC gain; the harness throws if it does not.",
+        "cleanAuc": 0.7765434083392017,
+        "sameYearAuc": 0.9720347755920773,
+        "gap": 0.19549136725287564,
+        "filmsScored": 4100,
+        "threshold": 0.05
+      },
+      "bandComparison": {
+        "note": "Shipped model against a v1 pipeline fitted on the same data in the same run. logOddsSd is what confidence is graded on; intervalWidth is in percentage points.",
+        "v1": {
+          "meanLogOddsSd": 1.7875533595865136,
+          "meanIntervalWidth": 40.46392320945111,
+          "calibration": {
+            "intercept": -0.8384115712258293,
+            "slope": 0.514811179755388
+          },
+          "calibrationFilms": 5227,
+          "meanEffectCorrelation": 0.257612465633156,
+          "driftSd": 0.2376443818116327,
+          "confidenceBands": {
+            "highMaxLogOddsSd": 1.054,
+            "moderateMaxLogOddsSd": 1.629,
+            "highMaxWidth": 25.7,
+            "moderateMaxWidth": 41.7
+          },
+          "widthByRosterSize": [
+            {
+              "rolesFilled": 3,
+              "n": 43,
+              "meanWidth": 18.869302325581405,
+              "meanUnmeasuredRoles": 3,
+              "localNeighbourhoodCoverage": 0.37209302325581395,
+              "observedRate": 0.06976744186046512,
+              "meanPredicted": 0.09584186046511625
+            },
+            {
+              "rolesFilled": 4,
+              "n": 98,
+              "meanWidth": 24.448673469387767,
+              "meanUnmeasuredRoles": 4,
+              "localNeighbourhoodCoverage": 0.8367346938775511,
+              "observedRate": 0.14285714285714285,
+              "meanPredicted": 0.11827653061224482
+            },
+            {
+              "rolesFilled": 5,
+              "n": 180,
+              "meanWidth": 25.6773888888889,
+              "meanUnmeasuredRoles": 5,
+              "localNeighbourhoodCoverage": 0.8111111111111111,
+              "observedRate": 0.16111111111111112,
+              "meanPredicted": 0.1139805555555556
+            },
+            {
+              "rolesFilled": 6,
+              "n": 285,
+              "meanWidth": 31.61028070175442,
+              "meanUnmeasuredRoles": 6,
+              "localNeighbourhoodCoverage": 0.8807017543859649,
+              "observedRate": 0.15087719298245614,
+              "meanPredicted": 0.14473298245614014
+            },
+            {
+              "rolesFilled": 7,
+              "n": 411,
+              "meanWidth": 33.92128953771289,
+              "meanUnmeasuredRoles": 7,
+              "localNeighbourhoodCoverage": 0.9318734793187348,
+              "observedRate": 0.1386861313868613,
+              "meanPredicted": 0.11658004866180051
+            },
+            {
+              "rolesFilled": 8,
+              "n": 673,
+              "meanWidth": 37.00885586924222,
+              "meanUnmeasuredRoles": 8,
+              "localNeighbourhoodCoverage": 0.9093610698365527,
+              "observedRate": 0.09955423476968796,
+              "meanPredicted": 0.1144893016344725
+            },
+            {
+              "rolesFilled": 9,
+              "n": 1020,
+              "meanWidth": 44.046539215686266,
+              "meanUnmeasuredRoles": 9,
+              "localNeighbourhoodCoverage": 0.9794117647058823,
+              "observedRate": 0.10882352941176471,
+              "meanPredicted": 0.130005294117647
+            },
+            {
+              "rolesFilled": 10,
+              "n": 1339,
+              "meanWidth": 47.48258401792389,
+              "meanUnmeasuredRoles": 10,
+              "localNeighbourhoodCoverage": 0.9828230022404779,
+              "observedRate": 0.07244212098581031,
+              "meanPredicted": 0.1032308439133682
+            }
+          ],
+          "confidenceMix": {
+            "high": 176,
+            "moderate": 765,
+            "low": 3122
+          }
+        },
+        "v1Recalibrated": {
+          "meanLogOddsSd": 1.5095864139798167,
+          "meanIntervalWidth": 31.38591434900324,
+          "calibration": {
+            "intercept": -1.263095547089894,
+            "slope": 0.4250631956590096
+          },
+          "calibrationFilms": 1595,
+          "meanEffectCorrelation": 0.257612465633156,
+          "driftSd": 0.23572777270516357,
+          "confidenceBands": {
+            "highMaxLogOddsSd": 0.918,
+            "moderateMaxLogOddsSd": 1.376,
+            "highMaxWidth": 19.5,
+            "moderateMaxWidth": 30.7
+          },
+          "widthByRosterSize": [
+            {
+              "rolesFilled": 3,
+              "n": 43,
+              "meanWidth": 14.9353488372093,
+              "meanUnmeasuredRoles": 3,
+              "localNeighbourhoodCoverage": 0.4418604651162791,
+              "observedRate": 0.06976744186046512,
+              "meanPredicted": 0.07951627906976742
+            },
+            {
+              "rolesFilled": 4,
+              "n": 98,
+              "meanWidth": 18.89408163265306,
+              "meanUnmeasuredRoles": 4,
+              "localNeighbourhoodCoverage": 0.8571428571428571,
+              "observedRate": 0.14285714285714285,
+              "meanPredicted": 0.09548775510204077
+            },
+            {
+              "rolesFilled": 5,
+              "n": 180,
+              "meanWidth": 19.77716666666667,
+              "meanUnmeasuredRoles": 5,
+              "localNeighbourhoodCoverage": 0.7111111111111111,
+              "observedRate": 0.16111111111111112,
+              "meanPredicted": 0.09214777777777779
+            },
+            {
+              "rolesFilled": 6,
+              "n": 285,
+              "meanWidth": 24.53375438596491,
+              "meanUnmeasuredRoles": 6,
+              "localNeighbourhoodCoverage": 0.8736842105263158,
+              "observedRate": 0.15087719298245614,
+              "meanPredicted": 0.11388456140350874
+            },
+            {
+              "rolesFilled": 7,
+              "n": 411,
+              "meanWidth": 25.82012165450119,
+              "meanUnmeasuredRoles": 7,
+              "localNeighbourhoodCoverage": 0.9221411192214112,
+              "observedRate": 0.1386861313868613,
+              "meanPredicted": 0.09395596107055956
+            },
+            {
+              "rolesFilled": 8,
+              "n": 673,
+              "meanWidth": 28.40878157503712,
+              "meanUnmeasuredRoles": 8,
+              "localNeighbourhoodCoverage": 0.9494799405646359,
+              "observedRate": 0.09955423476968796,
+              "meanPredicted": 0.09275215453194657
+            },
+            {
+              "rolesFilled": 9,
+              "n": 1020,
+              "meanWidth": 34.394705882352916,
+              "meanUnmeasuredRoles": 9,
+              "localNeighbourhoodCoverage": 0.9823529411764705,
+              "observedRate": 0.10882352941176471,
+              "meanPredicted": 0.10390852941176462
+            },
+            {
+              "rolesFilled": 10,
+              "n": 1339,
+              "meanWidth": 36.95952949962663,
+              "meanUnmeasuredRoles": 10,
+              "localNeighbourhoodCoverage": 0.9873039581777446,
+              "observedRate": 0.07244212098581031,
+              "meanPredicted": 0.08372658700522788
+            }
+          ],
+          "confidenceMix": {
+            "high": 176,
+            "moderate": 765,
+            "low": 3122
+          }
+        },
+        "shipped": {
+          "meanLogOddsSd": 1.403358257445242,
+          "meanIntervalWidth": 29.50855279350231,
+          "calibration": {
+            "intercept": -1.5548901009808387,
+            "slope": 0.35013070974013194
+          },
+          "calibrationFilms": 1595,
+          "meanEffectCorrelation": 0.2732162049614333,
+          "driftSd": 0.2569407795731555,
+          "confidenceBands": {
+            "highMaxLogOddsSd": 0.871,
+            "moderateMaxLogOddsSd": 1.28,
+            "highMaxWidth": 16.3,
+            "moderateMaxWidth": 26.5
+          },
+          "widthByRosterSize": [
+            {
+              "rolesFilled": 3,
+              "n": 43,
+              "meanWidth": 15.07953488372093,
+              "meanUnmeasuredRoles": 0,
+              "localNeighbourhoodCoverage": 0.5581395348837209,
+              "observedRate": 0.06976744186046512,
+              "meanPredicted": 0.08197209302325581
+            },
+            {
+              "rolesFilled": 4,
+              "n": 98,
+              "meanWidth": 19.423367346938782,
+              "meanUnmeasuredRoles": 0.01020408163265306,
+              "localNeighbourhoodCoverage": 0.8571428571428571,
+              "observedRate": 0.14285714285714285,
+              "meanPredicted": 0.10106938775510212
+            },
+            {
+              "rolesFilled": 5,
+              "n": 180,
+              "meanWidth": 19.540111111111113,
+              "meanUnmeasuredRoles": 0.06666666666666667,
+              "localNeighbourhoodCoverage": 0.7722222222222223,
+              "observedRate": 0.16111111111111112,
+              "meanPredicted": 0.09416555555555552
+            },
+            {
+              "rolesFilled": 6,
+              "n": 285,
+              "meanWidth": 24.402385964912277,
+              "meanUnmeasuredRoles": 0.15789473684210525,
+              "localNeighbourhoodCoverage": 0.8315789473684211,
+              "observedRate": 0.15087719298245614,
+              "meanPredicted": 0.11939263157894743
+            },
+            {
+              "rolesFilled": 7,
+              "n": 411,
+              "meanWidth": 25.24766423357665,
+              "meanUnmeasuredRoles": 0.25790754257907544,
+              "localNeighbourhoodCoverage": 0.9245742092457421,
+              "observedRate": 0.1386861313868613,
+              "meanPredicted": 0.09899172749391723
+            },
+            {
+              "rolesFilled": 8,
+              "n": 673,
+              "meanWidth": 27.092377414561668,
+              "meanUnmeasuredRoles": 0.5794947994056464,
+              "localNeighbourhoodCoverage": 0.9450222882615156,
+              "observedRate": 0.09955423476968796,
+              "meanPredicted": 0.09684606240713227
+            },
+            {
+              "rolesFilled": 9,
+              "n": 1020,
+              "meanWidth": 32.140882352941205,
+              "meanUnmeasuredRoles": 0.7970588235294118,
+              "localNeighbourhoodCoverage": 0.9794117647058823,
+              "observedRate": 0.10882352941176471,
+              "meanPredicted": 0.10689686274509791
+            },
+            {
+              "rolesFilled": 10,
+              "n": 1339,
+              "meanWidth": 33.8273935772965,
+              "meanUnmeasuredRoles": 1,
+              "localNeighbourhoodCoverage": 0.9887976101568334,
+              "observedRate": 0.07244212098581031,
+              "meanPredicted": 0.08660694548170281
+            }
+          ],
+          "confidenceMix": {
+            "high": 158,
+            "moderate": 745,
+            "low": 3160
+          }
+        },
+        "meanLogOddsSdChange": -0.3841951021412717,
+        "meanIntervalWidthChange": -10.9553704159488,
+        "widthChangeFromTerm": -1.8773615555009293,
+        "widthChangeFromWindow": -9.07800886044787
+      }
+    },
+    "recalibration": {
+      "selection": {
+        "rule": "Rolling origin on 1990-2009: for each year, the two Platt constants are fitted on films released before it within the candidate window and scored on it. Selection is by pooled out-of-fold log loss among candidates whose shipped fitting window holds at least 1000 films. The holdout is not involved.",
+        "minCalibrationFilms": 1000,
+        "chosen": "8y",
+        "chosenWindowYears": 8,
+        "appliesDriftMean": false,
+        "fittedFrom": 2002,
+        "fittedTo": 2009,
+        "fittedFilms": 1595,
+        "driftOffsetApplied": 0,
+        "candidates": [
+          {
+            "id": "full (v1)",
+            "windowYears": null,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 5227,
+            "eligible": true,
+            "logLoss": 0.299302476826565,
+            "brier": 0.08797466815106392,
+            "meanDecileError": 0.02888733717914936,
+            "maxDecileError": 0.18495478702541063,
+            "meanPredicted": 0.13117741351502682,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.02888733717914896
+          },
+          {
+            "id": "30y",
+            "windowYears": 30,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 4218,
+            "eligible": true,
+            "logLoss": 0.29734989901912695,
+            "brier": 0.08704939975438045,
+            "meanDecileError": 0.026604279365621392,
+            "maxDecileError": 0.15650458397089723,
+            "meanPredicted": 0.12761003217257225,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.025319955836694386
+          },
+          {
+            "id": "25y",
+            "windowYears": 25,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 3802,
+            "eligible": true,
+            "logLoss": 0.29681030118964385,
+            "brier": 0.08678896799962181,
+            "meanDecileError": 0.025767153284284902,
+            "maxDecileError": 0.15000745734122528,
+            "meanPredicted": 0.12615341003265138,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.023863333696773514
+          },
+          {
+            "id": "20y",
+            "windowYears": 20,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 3275,
+            "eligible": true,
+            "logLoss": 0.2961156655908522,
+            "brier": 0.08643660461305165,
+            "meanDecileError": 0.02534317061310304,
+            "maxDecileError": 0.13473219055743485,
+            "meanPredicted": 0.12436003828111189,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.02206996194523403
+          },
+          {
+            "id": "15y",
+            "windowYears": 15,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 2642,
+            "eligible": true,
+            "logLoss": 0.2952673651128224,
+            "brier": 0.08603817914658606,
+            "meanDecileError": 0.023032220630809175,
+            "maxDecileError": 0.12025096207472008,
+            "meanPredicted": 0.12173643048174979,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.019446354145871925
+          },
+          {
+            "id": "12y",
+            "windowYears": 12,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 2220,
+            "eligible": true,
+            "logLoss": 0.2948903003692392,
+            "brier": 0.08583650518664554,
+            "meanDecileError": 0.0232621552478356,
+            "maxDecileError": 0.10964026417215467,
+            "meanPredicted": 0.11963536637200485,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.01734529003612699
+          },
+          {
+            "id": "10y",
+            "windowYears": 10,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 1907,
+            "eligible": true,
+            "logLoss": 0.2941688122331107,
+            "brier": 0.08554996916390994,
+            "meanDecileError": 0.021018892506737368,
+            "maxDecileError": 0.10005246443009724,
+            "meanPredicted": 0.11792010270384758,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.015630026367969715
+          },
+          {
+            "id": "8y",
+            "windowYears": 8,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 1595,
+            "eligible": true,
+            "logLoss": 0.29382735929583575,
+            "brier": 0.08536084879625534,
+            "meanDecileError": 0.020925997501467702,
+            "maxDecileError": 0.11186531354686252,
+            "meanPredicted": 0.11611232585698188,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.013822249521104016
+          },
+          {
+            "id": "5y",
+            "windowYears": 5,
+            "applyDriftMean": false,
+            "films": 3275,
+            "shippedWindowFilms": 1055,
+            "eligible": true,
+            "logLoss": 0.29423052213042894,
+            "brier": 0.0854706200664117,
+            "meanDecileError": 0.018479042360408565,
+            "maxDecileError": 0.07890956353200812,
+            "meanPredicted": 0.1114504329907921,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.009160356654914242
+          },
+          {
+            "id": "full + drift mean",
+            "windowYears": null,
+            "applyDriftMean": true,
+            "films": 3275,
+            "shippedWindowFilms": 5227,
+            "eligible": true,
+            "logLoss": 0.29657120425627626,
+            "brier": 0.08691701604457931,
+            "meanDecileError": 0.02296587863720079,
+            "maxDecileError": 0.15437090995625824,
+            "meanPredicted": 0.12082260353189163,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.018532527196013768
+          },
+          {
+            "id": "20y + drift mean",
+            "windowYears": 20,
+            "applyDriftMean": true,
+            "films": 3275,
+            "shippedWindowFilms": 3275,
+            "eligible": true,
+            "logLoss": 0.2953819183431692,
+            "brier": 0.08615307768157954,
+            "meanDecileError": 0.021544513942853873,
+            "maxDecileError": 0.12287293497941626,
+            "meanPredicted": 0.12048547794043148,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.018195401604553615
+          },
+          {
+            "id": "10y + drift mean",
+            "windowYears": 10,
+            "applyDriftMean": true,
+            "films": 3275,
+            "shippedWindowFilms": 1907,
+            "eligible": true,
+            "logLoss": 0.2939557969618541,
+            "brier": 0.08546616475989333,
+            "meanDecileError": 0.02108407181229325,
+            "maxDecileError": 0.09726598208090159,
+            "meanPredicted": 0.116839241222817,
+            "observed": 0.10229007633587786,
+            "levelGap": 0.014549164886939137
+          }
+        ],
+        "note": "Differences in pooled log loss between the 8, 10, 12 and 15-year windows are in the fourth decimal and should not be read as a ranking. What the table supports is \"shorter than the whole training period\": the level gap falls monotonically as the window shortens, which is the falling base rate being tracked."
+      },
+      "comparison": {
+        "v1": {
+          "n": 4063,
+          "hits": 422,
+          "auc": 0.7723758250884151,
+          "brier": 0.08886403481909916,
+          "brierSkill": 0.046481752928645204,
+          "logLoss": 0.2984690420424085,
+          "meanDecileError": 0.028829116416441005,
+          "maxDecileError": 0.17118274999999983,
+          "worstDecile": 10,
+          "worstDecileSignedError": 0.17118274999999983,
+          "worstDecilePredicted": 0.4811827499999998,
+          "worstDecileObserved": 0.31,
+          "meanPredicted": 0.11679446222003431,
+          "observed": 0.10386413979817868,
+          "accuracyAtHalf": 0.8848141767167118,
+          "accuracyAtBaseRate": 0.6866847157272951,
+          "baselineAccuracy": 0.8961358602018213,
+          "accuracyMarginAtHalf": -0.011321683485109535,
+          "precisionAtBaseRate": 0.21034717494894487,
+          "recallAtBaseRate": 0.7322274881516587,
+          "topDecileHitRate": 0.31203931203931207,
+          "topDecileLift": 3.0043026654401066,
+          "bottomDecileHitRate": 0.004914004914004914,
+          "era2010to2017": {
+            "n": 2099,
+            "hits": 210,
+            "predicted": 0.10451510242972861,
+            "observed": 0.10004764173415913,
+            "gap": 0.0044674606955694834
+          },
+          "era2018plus": {
+            "n": 1964,
+            "hits": 212,
+            "predicted": 0.12991787169042787,
+            "observed": 0.1079429735234216,
+            "gap": 0.021974898167006277
+          }
+        },
+        "v1Recalibrated": {
+          "n": 4063,
+          "hits": 422,
+          "auc": 0.7723881908386712,
+          "brier": 0.08609419171548124,
+          "brierSkill": 0.07620239239995574,
+          "logLoss": 0.2936265131964453,
+          "meanDecileError": 0.025031011567807022,
+          "maxDecileError": 0.04938746928746929,
+          "worstDecile": 8,
+          "worstDecileSignedError": -0.04938746928746929,
+          "worstDecilePredicted": 0.1103176904176904,
+          "worstDecileObserved": 0.1597051597051597,
+          "meanPredicted": 0.09402599064730452,
+          "observed": 0.10386413979817868,
+          "accuracyAtHalf": 0.893428501107556,
+          "accuracyAtBaseRate": 0.7327098203298056,
+          "baselineAccuracy": 0.8961358602018213,
+          "accuracyMarginAtHalf": -0.002707359094265338,
+          "precisionAtBaseRate": 0.22607260726072606,
+          "recallAtBaseRate": 0.6492890995260664,
+          "topDecileHitRate": 0.31203931203931207,
+          "topDecileLift": 3.0043026654401066,
+          "bottomDecileHitRate": 0.004914004914004914,
+          "era2010to2017": {
+            "n": 2099,
+            "hits": 210,
+            "predicted": 0.08479704621248191,
+            "observed": 0.10004764173415913,
+            "gap": -0.015250595521677221
+          },
+          "era2018plus": {
+            "n": 1964,
+            "hits": 212,
+            "predicted": 0.1038893075356418,
+            "observed": 0.1079429735234216,
+            "gap": -0.0040536659877798
+          }
+        },
+        "shipped": {
+          "n": 4063,
+          "hits": 422,
+          "auc": 0.7765434083392017,
+          "brier": 0.08606057116908698,
+          "brierSkill": 0.07656314356918525,
+          "logLoss": 0.2920265052111355,
+          "meanDecileError": 0.024345015998031,
+          "maxDecileError": 0.054528750000000015,
+          "worstDecile": 10,
+          "worstDecileSignedError": 0.054528750000000015,
+          "worstDecilePredicted": 0.36452875,
+          "worstDecileObserved": 0.31,
+          "meanPredicted": 0.09755894659118872,
+          "observed": 0.10386413979817868,
+          "accuracyAtHalf": 0.8944129953236525,
+          "accuracyAtBaseRate": 0.7157272951021413,
+          "baselineAccuracy": 0.8961358602018213,
+          "accuracyMarginAtHalf": -0.0017228648781688616,
+          "precisionAtBaseRate": 0.2161115414407436,
+          "recallAtBaseRate": 0.6611374407582938,
+          "topDecileHitRate": 0.3095823095823096,
+          "topDecileLift": 2.9806467389405777,
+          "bottomDecileHitRate": 0.002457002457002457,
+          "era2010to2017": {
+            "n": 2099,
+            "hits": 210,
+            "predicted": 0.08820176274416401,
+            "observed": 0.10004764173415913,
+            "gap": -0.011845878989995118
+          },
+          "era2018plus": {
+            "n": 1964,
+            "hits": 212,
+            "predicted": 0.10755931771894099,
+            "observed": 0.1079429735234216,
+            "gap": -0.00038365580448060377
+          }
+        }
+      },
+      "aucInvariance": {
+        "note": "Recalibration is monotone, so it cannot change the ranking and cannot change AUC (F1-16). The residual is not exactly zero because hitProbability is rounded to four decimal places before scoring, which changes which films tie.",
+        "shippedAuc": 0.7765434083392017,
+        "sameScoreDifferentCalibrationAuc": 0.776543733753682,
+        "delta": 3.254144803621628e-7,
+        "tolerance": 0.001,
+        "slope": 0.35013070974013194
+      },
+      "targets": {
+        "note": "#114's own definition of done, measured either way.",
+        "maxDecileError": {
+          "target": 0.05,
+          "measured": 0.054528750000000015,
+          "met": false
+        },
+        "recentEraGap": {
+          "target": 0.01,
+          "measured": 0.00038365580448060377,
+          "met": true
+        },
+        "aucNotRegressed": {
+          "v1": 0.7723758250884151,
+          "shipped": 0.7765434083392017,
+          "met": true
+        },
+        "calibrationErrorNotRegressed": {
+          "v1": 0.028829116416441005,
+          "shipped": 0.024345015998031,
+          "met": true
+        }
+      },
+      "isotonicNotAttempted": {
+        "item": "#114 item 4 — isotonic or spline recalibration in place of the two-parameter logistic",
+        "decision": "Not attempted this sprint (F1-18).",
+        "reason": "The sprint doc's stated reason — that the top-end rigidity had largely gone away, worst decile 0.142 -> 0.049 — does not hold for this model: R1 alone takes the worst decile to 0.180, and the two-parameter recalibration brings it to 0.0525, which still misses #114's 0.05 target. The reason it is still not attempted is sample size, not the premise: a free-form monotone fit has to be estimated on the training period, where the top decile holds about 100 hits, and its top-end step would then be an extrapolation into a holdout whose base rate is 4 points lower. Two constants with a measured window are the defensible instrument at this sample size. The residual 0.0025 of target is one decile of 256 films and 77 hits."
+      }
+    }
+  }
+}

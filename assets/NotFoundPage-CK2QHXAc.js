@@ -1,0 +1,1 @@
+import{u as e,C as o,a as t,j as r}from"./index-CAtI-f10.js";import{N as a}from"./NotFoundContent-xYruvvX8.js";import"./react-vendor-BGASW16r.js";function d(){return e(o()),t(!0),r.jsx(a,{})}export{d as default};
