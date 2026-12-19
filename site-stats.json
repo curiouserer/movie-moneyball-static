@@ -1,0 +1,21 @@
+{
+  "totalDirectors": 931,
+  "recordOnlyDirectors": 906,
+  "totalFilms": 9709,
+  "hitCount": 1437,
+  "hitPercentage": 14.8,
+  "averageBattingAverage": 0.143,
+  "mostProlificDirector": {
+    "name": "Alfred Hitchcock",
+    "filmCount": 52
+  },
+  "sourceCoverage": {
+    "films": 18830,
+    "tmdb": 100,
+    "imdb": 99.3,
+    "metacritic": 58.3,
+    "rottenTomatoes": 75.7,
+    "prestigeFilms": 439,
+    "prestigeLists": 8
+  }
+}

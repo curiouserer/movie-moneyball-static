@@ -1,0 +1,1 @@
+import{bp as e,n as a}from"./index-CIOpT7Ko.js";function i({film:t,className:n=""}){const r=e(t);return r===null?null:a.jsx("span",{"data-unit":t.unit??"derived",className:`text-xs text-muted ${n}`.trim(),children:r})}export{i as U};
