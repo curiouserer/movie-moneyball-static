@@ -1,0 +1,42 @@
+{
+  "totalDirectors": 931,
+  "recordOnlyDirectors": 906,
+  "totalFilms": 9709,
+  "hitCount": 1437,
+  "hitPercentage": 14.8,
+  "averageBattingAverage": 0.143,
+  "mostProlificDirector": {
+    "name": "Alfred Hitchcock",
+    "filmCount": 52
+  },
+  "sourceCoverage": {
+    "films": 18830,
+    "tmdb": 100,
+    "imdb": 99.3,
+    "metacritic": 58.3,
+    "rottenTomatoes": 75.7,
+    "prestigeFilms": 439,
+    "prestigeLists": 8
+  },
+  "prestigeEffect": {
+    "hits": 1961,
+    "onlyWithBonus": 87,
+    "share": 4.4,
+    "example": {
+      "id": 238,
+      "title": "The Godfather",
+      "prestige_lists": [
+        "AFI 100",
+        "BFI Top 100",
+        "TSPDT 250",
+        "Oscar Winner",
+        "NFR"
+      ],
+      "vote_average": 8.69,
+      "imdb_rating": 9.2,
+      "metacritic_score": 100,
+      "rotten_tomatoes_score": 97,
+      "prestige_score": 5
+    }
+  }
+}

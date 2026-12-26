@@ -1,0 +1,1 @@
+import{b as u}from"./react-vendor-CCIxgbgh.js";function s(){const t=u.useRef(null),e=u.useCallback(()=>{t.current!==null&&(clearTimeout(t.current),t.current=null)},[]),r=u.useCallback((c,l)=>{e(),t.current=setTimeout(()=>{t.current=null,c()},l)},[e]);return u.useEffect(()=>e,[e]),u.useMemo(()=>({start:r,cancel:e}),[r,e])}export{s as u};
