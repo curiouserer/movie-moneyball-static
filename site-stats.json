@@ -1,0 +1,42 @@
+{
+  "totalDirectors": 933,
+  "recordOnlyDirectors": 912,
+  "totalFilms": 9749,
+  "hitCount": 1506,
+  "hitPercentage": 15.4,
+  "averageBattingAverage": 0.15,
+  "mostProlificDirector": {
+    "name": "Alfred Hitchcock",
+    "filmCount": 52
+  },
+  "sourceCoverage": {
+    "films": 18875,
+    "tmdb": 100,
+    "imdb": 99.3,
+    "metacritic": 58.2,
+    "rottenTomatoes": 75.6,
+    "prestigeFilms": 1046,
+    "prestigeLists": 7
+  },
+  "prestigeEffect": {
+    "hits": 2064,
+    "onlyWithBonus": 188,
+    "share": 9.1,
+    "example": {
+      "id": 28,
+      "title": "Apocalypse Now",
+      "prestige_lists": [
+        "AFI 100",
+        "BFI Top 100",
+        "Palme d'Or",
+        "NFR",
+        "Oscar Nominee"
+      ],
+      "vote_average": 8.255,
+      "imdb_rating": 8.4,
+      "metacritic_score": 94,
+      "rotten_tomatoes_score": 91,
+      "prestige_score": 4.6
+    }
+  }
+}
